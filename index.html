@@ -122,6 +122,45 @@
       }
     }
 
+    .follow-letter {
+      display: inline-block;
+      will-change: transform;
+    }
+
+    @media (min-width: 1024px) {
+      header.liquid-glass {
+        background: rgba(3, 3, 5, 0.6);
+        backdrop-filter: url(#liquid-glass-filter) blur(1px) saturate(1.5);
+        border-color: rgba(255, 255, 255, 0.18);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.55);
+      }
+
+      header.liquid-glass a:not([download]) {
+        text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 10px rgba(0, 0, 0, 0.95);
+      }
+    }
+
+    .photo-trail {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .photo-trail img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: auto;
+      height: auto;
+      max-width: 260px;
+      max-height: 210px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+    }
+
     /* --- Dynamic Typing Cursor --- */
     .typing-cursor::after {
       content: '|';
@@ -499,8 +538,8 @@
   <div id="content-layer">
     
     <!-- HEADER NAV -->
-    <header class="fixed top-0 left-0 w-full z-50 py-3.5 backdrop-blur-md bg-[#030305]/80 border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
-      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 flex justify-between items-center">
+    <header data-liquid-glass class="fixed top-0 left-0 w-full z-50 py-3.5 backdrop-blur-md bg-[#030305]/80 border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.6)] lg:top-4 lg:inset-x-0 lg:mx-auto lg:w-[min(1180px,calc(100%_-_2rem))] 2xl:w-[1320px] lg:py-2.5 lg:rounded-full lg:border lg:border-white/15">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-7 flex justify-between items-center">
         <a href="#about" class="pointer-events-auto flex items-center gap-2.5 group min-w-0">
           <div class="w-2.5 h-2.5 bg-neonCyan rounded-full glow-text group-hover:scale-125 transition-transform flex-shrink-0"></div>
           <span class="font-mono text-xs sm:text-sm tracking-normal sm:tracking-widest text-white font-bold uppercase group-hover:text-neonCyan transition-colors truncate"><span class="lg:hidden xl:inline">Dilipkumar Ravichandran</span><span class="hidden lg:inline xl:hidden">Dilipkumar R.</span></span>
@@ -531,6 +570,12 @@
         <a href="media/Dilipkumar_Ravichandran_Resume.pdf" download class="text-neonCyan py-3.5">Download Curated Resume ↓</a>
       </div>
     </header>
+    <svg class="absolute w-0 h-0 overflow-hidden" aria-hidden="true" focusable="false">
+      <filter id="liquid-glass-filter" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="liquid-glass-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"></feImage>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+    </svg>
 
     <!-- HERO SECTION -->
     <section id="about" class="min-h-[80vh] flex flex-col justify-center px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto pt-24 pb-8 relative min-w-0 w-full">
@@ -542,9 +587,10 @@
         </a>
 
         <!-- The requested Typography -->
-        <h1 class="flex flex-col mt-6 mb-6 min-w-0">
-          <span class="master-title-solid">DILIPKUMAR</span>
-          <span class="master-title-outline mt-[0.12em]">RAVICHANDRAN</span>
+        <h1 class="relative flex flex-col mt-6 mb-6 min-w-0" data-follow-title>
+          <span class="sr-only">Dilipkumar Ravichandran</span>
+          <span class="master-title-solid" data-follow-line aria-hidden="true">DILIPKUMAR</span>
+          <span class="master-title-outline mt-[0.12em]" data-follow-line aria-hidden="true">RAVICHANDRAN</span>
         </h1>
         
         <!-- Dynamic Role Typing -->
@@ -612,7 +658,7 @@
 
     <!-- PROJECTS SECTION -->
     <section id="projects" class="py-20 md:py-28 px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto flex flex-col justify-center min-w-0 w-full">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 sm:mb-8 reveal min-w-0">
+      <div data-photo-trail class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end mb-6 sm:mb-8 reveal min-w-0">
         <div>
           <h2 class="font-anton text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white uppercase tracking-wide leading-none break-words">Selected <br><span class="text-transparent" style="-webkit-text-stroke: 1px #ffaa00;">Projects.</span></h2>
         </div>
@@ -2403,6 +2449,210 @@
       }, 3800);
       mark();
     });
+
+    function setupFollowTitle(title) {
+      const lookDepthPx = 400;
+      const maxTiltDeg = 35;
+      const followPerFrame = 0.12;
+      const letters = [];
+      title.querySelectorAll('[data-follow-line]').forEach((line) => {
+        const text = line.textContent.trim();
+        line.textContent = '';
+        for (const char of text) {
+          const el = document.createElement('span');
+          el.className = 'follow-letter';
+          el.textContent = char;
+          line.appendChild(el);
+          letters.push({ el, centerX: 0, centerY: 0, tiltXDeg: 0, tiltYDeg: 0 });
+        }
+      });
+
+      let pointerX = null;
+      let pointerY = null;
+      let titleOnScreen = false;
+      let running = false;
+      let lastFrameMs = 0;
+      const toDeg = 180 / Math.PI;
+      const clampTilt = (deg) => Math.max(-maxTiltDeg, Math.min(maxTiltDeg, deg));
+
+      const measure = () => letters.forEach((letter) => {
+        letter.centerX = letter.el.offsetLeft + letter.el.offsetWidth / 2;
+        letter.centerY = letter.el.offsetTop + letter.el.offsetHeight / 2;
+      });
+
+      const tick = (nowMs) => {
+        const frames = lastFrameMs ? Math.min(3, (nowMs - lastFrameMs) / (1000 / 60)) : 1;
+        lastFrameMs = nowMs;
+        const follow = 1 - Math.pow(1 - followPerFrame, frames);
+        const box = title.getBoundingClientRect();
+        let settled = true;
+        letters.forEach((letter) => {
+          let targetXDeg = 0;
+          let targetYDeg = 0;
+          if (pointerX !== null) {
+            targetYDeg = clampTilt(Math.atan2(pointerX - (box.left + letter.centerX), lookDepthPx) * toDeg);
+            targetXDeg = clampTilt(-Math.atan2(pointerY - (box.top + letter.centerY), lookDepthPx) * toDeg);
+          }
+          letter.tiltXDeg += (targetXDeg - letter.tiltXDeg) * follow;
+          letter.tiltYDeg += (targetYDeg - letter.tiltYDeg) * follow;
+          if (Math.abs(targetXDeg - letter.tiltXDeg) > 0.05 || Math.abs(targetYDeg - letter.tiltYDeg) > 0.05) settled = false;
+          letter.el.style.transform = `perspective(600px) rotateX(${letter.tiltXDeg.toFixed(2)}deg) rotateY(${letter.tiltYDeg.toFixed(2)}deg)`;
+        });
+        if (settled || !titleOnScreen) {
+          running = false;
+          lastFrameMs = 0;
+          return;
+        }
+        requestAnimationFrame(tick);
+      };
+
+      const wake = () => {
+        if (running || !titleOnScreen) return;
+        running = true;
+        requestAnimationFrame(tick);
+      };
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        wake();
+      }, { passive: true });
+      document.addEventListener('pointerout', (e) => {
+        if (e.relatedTarget) return;
+        pointerX = null;
+        pointerY = null;
+        wake();
+      });
+      window.addEventListener('scroll', wake, { passive: true });
+      new ResizeObserver(measure).observe(title);
+      new IntersectionObserver(([entry]) => {
+        titleOnScreen = entry.isIntersecting;
+        wake();
+      }).observe(title);
+    }
+
+    const followTitle = document.querySelector('[data-follow-title]');
+    if (followTitle) setupFollowTitle(followTitle);
+
+    function setupLiquidGlassHeader(header, mapImage) {
+      const rimWidthPx = 12;
+      const wideScreen = window.matchMedia('(min-width: 1024px)');
+      const drawMap = () => {
+        if (!wideScreen.matches) return;
+        const width = Math.round(header.offsetWidth);
+        const height = Math.round(header.offsetHeight);
+        if (!width || !height) return;
+        const mapCanvas = document.createElement('canvas');
+        mapCanvas.width = width;
+        mapCanvas.height = height;
+        const context = mapCanvas.getContext('2d');
+        const pixels = context.createImageData(width, height);
+        const radius = height / 2;
+        for (let y = 0; y < height; y++) {
+          for (let x = 0; x < width; x++) {
+            const px = x + 0.5;
+            const py = y + 0.5;
+            let normalX = 0;
+            let normalY = 0;
+            let edgeDistance;
+            const capCenterX = px < radius ? radius : (px > width - radius ? width - radius : null);
+            if (capCenterX !== null) {
+              const offsetX = px - capCenterX;
+              const offsetY = py - radius;
+              const length = Math.hypot(offsetX, offsetY) || 1;
+              normalX = offsetX / length;
+              normalY = offsetY / length;
+              edgeDistance = radius - length;
+            } else {
+              normalY = py < radius ? -1 : 1;
+              edgeDistance = Math.min(py, height - py);
+            }
+            const strength = edgeDistance < rimWidthPx ? Math.pow(1 - Math.max(0, edgeDistance) / rimWidthPx, 2) : 0;
+            const i = (y * width + x) * 4;
+            pixels.data[i] = 128 - normalX * strength * 127;
+            pixels.data[i + 1] = 128 - normalY * strength * 127;
+            pixels.data[i + 2] = 128;
+            pixels.data[i + 3] = 255;
+          }
+        }
+        context.putImageData(pixels, 0, 0);
+        mapImage.setAttribute('width', width);
+        mapImage.setAttribute('height', height);
+        mapImage.setAttribute('href', mapCanvas.toDataURL());
+      };
+      header.classList.add('liquid-glass');
+      new ResizeObserver(drawMap).observe(header);
+      wideScreen.addEventListener('change', drawMap);
+    }
+
+    const glassHeader = document.querySelector('[data-liquid-glass]');
+    const isChromium = Boolean(navigator.userAgentData && navigator.userAgentData.brands.some((b) => b.brand === 'Chromium'));
+    if (glassHeader && isChromium) setupLiquidGlassHeader(glassHeader, document.getElementById('liquid-glass-map'));
+
+    function setupPhotoTrail(area, photoUrls) {
+      const dropEveryPx = 90;
+      const showMs = 1350;
+      const layer = document.createElement('div');
+      layer.className = 'photo-trail';
+      layer.setAttribute('aria-hidden', 'true');
+      area.appendChild(layer);
+      const photos = photoUrls.map((url) => {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.decoding = 'async';
+        img.dataset.src = url;
+        img.addEventListener('error', () => console.error('Photo trail picture failed to load:', url));
+        layer.appendChild(img);
+        return img;
+      });
+
+      let picturesRequested = false;
+      let nextPhoto = 0;
+      let topLayer = 0;
+      let lastDropX = null;
+      let lastDropY = null;
+
+      new IntersectionObserver(([entry], watcher) => {
+        if (!entry.isIntersecting) return;
+        photos.forEach((img) => { img.src = img.dataset.src; });
+        picturesRequested = true;
+        watcher.disconnect();
+      }, { rootMargin: '300px' }).observe(area);
+
+      area.addEventListener('pointermove', (e) => {
+        if (!picturesRequested || e.pointerType !== 'mouse') return;
+        const box = layer.getBoundingClientRect();
+        const x = e.clientX - box.left;
+        const y = e.clientY - box.top;
+        if (lastDropX !== null && Math.hypot(x - lastDropX, y - lastDropY) < dropEveryPx) return;
+        lastDropX = x;
+        lastDropY = y;
+        const img = photos[nextPhoto];
+        nextPhoto = (nextPhoto + 1) % photos.length;
+        if (!img.complete || !img.naturalWidth) return;
+        img.style.zIndex = String(++topLayer);
+        const at = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
+        img.getAnimations().forEach((animation) => animation.cancel());
+        img.animate([
+          { opacity: 0, transform: `${at} scale(0.6)`, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+          { opacity: 1, transform: `${at} scale(1)`, offset: 250 / showMs },
+          { opacity: 1, transform: `${at} scale(1)`, offset: 950 / showMs, easing: 'ease-in' },
+          { opacity: 0, transform: `${at} scale(0.9)` }
+        ], { duration: showMs, fill: 'forwards' });
+      });
+      area.addEventListener('pointerleave', () => {
+        lastDropX = null;
+        lastDropY = null;
+      });
+    }
+
+    const photoTrailArea = document.querySelector('[data-photo-trail]');
+    const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (photoTrailArea && hasMouse) {
+      const photoTrailShots = ['livesub/01', 'drivemate/01', 'artisan/01', 'mouse-config/01', 'live-wallpaper/01', 'asian-moba/01', 'preflight/01', 'net-one-tap/01', 'job-form-autofill/01', 'reel-captions/01', 'app-control/01', 'live-wallpaper/02'];
+      setupPhotoTrail(photoTrailArea, photoTrailShots.map((name) => `media/shots/${name}.webp`));
+    }
 
     // =========================================================================
     // THREE.JS: THE MULTI-LAYERED MATHEMATICAL & CYBERNETIC ENGINE

@@ -10,7 +10,7 @@ Source of my portfolio website: **https://r-dilipkumar.github.io/**
 
 ## About Me
 
-I'm a software developer who builds with AI. I research a problem first, then ship the fix: LLM and agent workflows, enterprise automation, and apps for phone and web. My degree is mechatronics (B.E., 8.29 CGPA); Android, on-device AI and LLM tooling I taught myself from documentation, open-source code and research papers.
+I build what I need, and I read up before I write code: LLM and agent workflows, enterprise automation, and apps for phone, web and Windows. Net One Tap started as a write-up on how Android controls the mobile radio; LiveSub came from wanting subtitles for films in any language, kept fully offline. My degree is mechatronics (B.E., 8.29 CGPA); Android, on-device AI and LLM tooling I taught myself from documentation, open-source code and research papers.
 
 ---
 
@@ -33,11 +33,12 @@ All six are open source (MIT) and run on Android 10+. Net One Tap started as a [
 |---|---|---|
 | **ASIAN MOBA 5v5 Tournament** | Sign-ups, team forming and brackets for a Mobile Legends (MLBB) 5v5 tournament, in one phone-friendly web app. Players upload stats screenshots that Gemini 3 Flash (Vertex AI) reads and checks, pay by UPI, form teams with a 6-digit code, check in for matches and report results with screenshots. Admins run payments, reviews, refunds, seeded brackets (shown as a tree), disputes, match-day alerts and emergency substitutes. Built with React, TypeScript and Firebase (Auth, Firestore, Storage, Cloud Functions). | [Open app](https://sea-moba-tournament.web.app) |
 
-## AI Agent Skill
+## AI Tools for Claude
 
-| Skill | What it does | Links |
+| Tool | What it does | Links |
 |---|---|---|
 | **Preflight Agent Skill** | Makes AI coding agents (Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor) research before they build: official docs, deprecation, device support and licence. After every bug it saves one short "before doing X, check Y" lesson for the next project, and keeps a `session.md` per project. Plain Markdown in the open Agent Skills (SKILL.md) format. | [GitHub](https://github.com/R-Dilipkumar/preflight-agent-skill) · [Download skill](https://github.com/R-Dilipkumar/preflight-agent-skill/releases/latest/download/preflight.skill) |
+| **Insta Search** | Lets Claude read Instagram reels: the caption, the speech as timed text (faster-whisper, on your PC) and only the frames that matter, then write checked research notes with a build prompt per idea. A local MCP server (Python, yt-dlp, ffmpeg) plus a Claude skill. Reels are read logged out. The turning letters of the name at the top of the site came from its notes. | [GitHub](https://github.com/R-Dilipkumar/insta-search) · [Research page](https://r-dilipkumar.github.io/insta-search/research.html) · [Release](https://github.com/R-Dilipkumar/insta-search/releases/latest) |
 
 ---
 
@@ -57,7 +58,7 @@ All six are open source (MIT) and run on Android 10+. Net One Tap started as a [
 
 ## Experience
 
-- **Zenardy Technologies**, Associate Developer / NetSuite Consultant (Jan 2026 – Jun 2026), promoted from Technical Intern (Sep 2025 – Jan 2026): SuiteScript 2.1 automation for procurement and billing, Coupa invoice and payment sync, Filevine / Litify / Zapier to NetSuite pipelines, OAuth 2.0 data extraction, and client ledger systems for law firms.
+- **Zenardy Technologies**, Associate Developer / NetSuite Consultant (Jan 2026 – Jun 2026), promoted from Technical Intern (Sep 2025 – Jan 2026): SuiteScript 2.1 automation for procurement and billing, a fix to Crunchyroll's ten-year-old change-order Suitelet (12 linked files), Coupa invoice and payment sync, Filevine / Litify / Zapier to NetSuite pipelines, OAuth 2.0 data extraction, client ledgers for three clients, and Suitelet and client-side JavaScript customizations. Closed Jira epics that had been open for 6–7 months and for about a year.
 - **Titan Engineering & Automation Limited (TEAL)**, Mechatronics Engineering Intern (Apr 2024 – Jun 2024): FANUC robot calibration, end-effector testing and PLC-driven automation.
 - **Kongu Engineering College**, Coding Coordinator & Campus Leader (Aug 2022 – Mar 2024): ran coding events and mentored 20+ students.
 
@@ -65,10 +66,10 @@ All six are open source (MIT) and run on Android 10+. Net One Tap started as a [
 
 ## Skills
 
-- **AI & LLMs:** LLM APIs with structured prompts (Python), agentic workflows with ICM (Interpretable Context Methodology), AI-assisted development with coding agents, reusable agent skills (SKILL.md), Gemini vision for reading screenshots into structured data, graph-based RAG over Markdown knowledge bases, local LLMs with llama.cpp, Hugging Face.
+- **AI & LLMs:** LLM APIs with structured prompts (Python), MCP servers (Python), agentic workflows with ICM (Interpretable Context Methodology), AI-assisted development with coding agents, reusable agent skills (SKILL.md), Gemini vision for reading screenshots into structured data, graph-based RAG over Markdown knowledge bases, local LLMs with llama.cpp, Hugging Face.
 - **On-device AI & Android:** Sherpa-ONNX, Whisper, Silero VAD, ONNX Runtime, IndicTrans2, Google ML Kit, Kotlin, Jetpack Compose, Room, Media3, MediaCodec, OpenGL ES / GLSL, WallpaperService, Shizuku.
-- **Web & cloud:** React, TypeScript, Vite, Tailwind CSS, Firebase (Hosting, Auth, Firestore, Cloud Storage, Cloud Functions), security rules, Cloud Scheduler, Vertex AI (Gemini vision), Firebase Emulator Suite, Zod, Vitest, Chrome Extensions (Manifest V3), Chrome DevTools Protocol, WCAG accessibility checks.
-- **Enterprise ERP:** SuiteScript 2.1, SuiteFlow, SuiteAnalytics, RESTlets, Suitelets, Coupa, Filevine, Zapier, OAuth 2.0.
+- **Web & cloud:** HTML, CSS, JavaScript, React, TypeScript, Tailwind CSS, Three.js, Vite, Firebase (Hosting, Auth, Firestore, Cloud Storage, Cloud Functions), security rules, Cloud Scheduler, Vertex AI (Gemini vision), Firebase Emulator Suite, Chrome Extensions (Manifest V3), WCAG accessibility checks.
+- **Enterprise ERP:** SuiteScript 2.1 (Suitelets, RESTlets, Client, User Event and Scheduled Scripts), SuiteFlow, SuiteAnalytics, Saved Searches, client ledgers, Coupa, Filevine, Zapier, OAuth 2.0, Google Apps Script.
 - **Robotics & embedded:** FANUC, Allen-Bradley PLCs, SolidWorks, ESP32, Arduino, LabVIEW, PCB design, USB HID protocols (Windows Raw Input, HID feature reports).
 - **Languages:** Python, Kotlin, TypeScript, JavaScript, Java, C# (.NET 10, WPF), C, Embedded C, SQL.
 
@@ -87,12 +88,18 @@ Currently open to new roles (on-site, hybrid or remote), while building new proj
 
 ## About This Site
 
-A single `index.html` built with Tailwind CSS (CDN) and a Three.js animated background. No build step. The resume PDF lives at `media/Dilipkumar_Ravichandran_Resume.pdf`; replace that file to update every "Download Curated Resume" button.
+A single `index.html` built with Tailwind CSS (CDN) and a Three.js animated background. No build step. The resume PDF lives at `media/Dilipkumar_Ravichandran_Resume.pdf`; replace that file to update every resume button.
 
-- **Project cards:** each card shows what the project is for (its end goal), then a gallery of screenshots of it working, one step per picture with a caption, then a "How it works" section with the details and what it's built with. The gallery moves on by itself while it's on screen; visitors can swipe, drag, use the arrows or dots, pause it, or tap a picture to see it full size. Card colour shows the kind of project (cyan: Android apps, pink: AI tools, amber: web and hardware).
+- **Projects:** each project is a compact row: three screenshots fanned out, the name, tags, one line on what it's for, and its release status. Click a row to open it: a gallery of screenshots of it working (one step per picture, with a caption), how it works, what it's built with, and links. One project is open at a time; Esc or Close shuts it, and a link like `/#livesub` opens that project. Chips above the list filter by kind (Android, AI, web, Windows, hardware), and smaller projects sit under "Also built". Row colour shows the kind (cyan: Android apps, pink: AI tools, amber: web, Windows and hardware).
+- **Background focus:** the 3D background stays bright while visitors browse. While an open project sits in the middle of the screen, the background dims so the text is easy to read, and comes back when the project is closed or scrolled away.
+- **Gallery:** moves on by itself while it's on screen; visitors can swipe, drag, use the arrows or dots, pause it, or tap a picture to see it full size.
+- **Releases:** status tags and download buttons ask GitHub for each project's latest release when the page loads (10 requests per visit; GitHub allows 60 an hour per IP address). If GitHub doesn't answer, the tag says "Released" and the button opens the releases page. Clicking a download shows a short "Downloading" note.
+- **Scroll slider:** a slider on the right edge shows where you are on the page, with a mark for each section. Drag it, click a mark or the track, or use the keyboard (arrow keys, Page Up/Down, Home, End). On phones it shows only while scrolling.
+- **See more:** the Zenardy card shows three results first, and "See all the work" opens the rest. Each skill group shows six skills and a "+N more" button.
 - **Screenshots:** WebP files in `media/shots/<project>/`, all from the projects actually running: LiveSub, Net One Tap (with Shizuku and a simulated 5G network), Offline Reel Captions, Artisan NPR and Live Wallpaper Maker on the Android emulator; ASIAN MOBA on the local Firebase emulators with test players; Preflight rendered from the skill's own files.
-- **Mouse effects (computers):** the letters of the name at the top turn in 3D to face the mouse. The menu is a floating "liquid glass" bar that bends the page as it scrolls underneath (in Chrome, Edge, Opera and Brave; Safari and Firefox show a plain frosted bar). Moving the mouse over the "Selected Projects." heading leaves a trail of real app screenshots behind the cursor; its 12 pictures load only on computers with a mouse, when that part of the page is near. No extra libraries.
-- **Motion:** visitors whose system asks for reduced motion (on Windows: Settings › Accessibility › Visual effects › Animation effects off) get no scroll-in or typing animations; the 3D background, the turning name letters and the photo trail keep moving for everyone. On phones the background draws at a lower resolution to save battery, and it pauses while the contact panel or video player is open.
+- **Menu:** a frosted bar on computers, plain dark on phones and tablets.
+- **Mouse effects (computers):** the letters of the name at the top turn in 3D to face the mouse. A soft light follows the mouse over cards and project rows; the other rows fade a little and the hovered row's screenshots spread out. No extra libraries.
+- **Motion:** visitors whose system asks for reduced motion (on Windows: Settings › Accessibility › Visual effects › Animation effects off) get no scroll-in or typing animations, no smooth page glides, and the pulsing dots stop. What a visitor starts (opening a project or "see more", hover effects, filters) still moves for everyone, and so do the 3D background and the turning name letters. On phones the background draws at a lower resolution to save battery, and it pauses while the contact panel or video player is open.
 
 To run it locally:
 

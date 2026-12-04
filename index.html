@@ -621,7 +621,10 @@
     .proj-release { margin: 0.75rem 0 0; font-family: 'Space Mono', monospace; font-size: 0.7rem; color: #9ca3af; }
 
     .also { margin-top: 2.5rem; }
-    .also-title { margin: 0 0 1rem; font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #9ca3af; }
+    .also-title { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #f3f4f6; text-shadow: 0 1px 2px #030305, 0 0 10px rgba(3, 3, 5, 0.95), 0 0 22px rgba(3, 3, 5, 0.85); }
+    .also-title i { position: relative; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: #ff007f; }
+    .also-title i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #ff007f; animation: dot-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    @media (prefers-reduced-motion: reduce) { .also-title i::after { animation: none; } }
     .also-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
 
     .chips li { padding: 0.38rem 0.75rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.04); color: #e5e7eb; font-size: 0.88rem; line-height: 1.3; }
@@ -1667,16 +1670,21 @@
       </div>
 
       <div class="also" data-also>
-        <h3 class="also-title">Also built</h3>
+        <h3 class="also-title"><i aria-hidden="true"></i>Building now</h3>
         <div class="also-grid">
           <!-- Offline Voice Companion (grew from Local Mobile AI) -->
           <article class="card spot reveal" data-kind="android ai" style="--acc:#ff007f">
             <p class="card-kicker">Personal project · Jun 2026 – now</p>
-            <h4 class="card-title">Offline Voice Companion</h4>
-            <p class="card-text">A private AI companion that runs only on my phone. It started in Termux with my Obsidian notes as its memory; now it's an Android app where Gemma 4 runs through llama.cpp and text chat starts answering in about a second. Still in progress.</p>
-            <div class="flex flex-wrap gap-2 mt-5"><span class="tag tag-pink">On-device LLM</span><span class="tag">llama.cpp</span><span class="tag">Graph RAG</span></div>
+            <h3 class="card-title">Offline Voice Companion <span class="text-gray-300 font-normal">(Edge AI)</span></h3>
+            <p class="card-text">A private AI companion that runs only on my phone. It started in Termux with my Obsidian notes as its memory; now it's an Android app where Gemma 4 runs through llama.cpp and text chat starts answering in about a second. Next I'm giving it hands: from a spoken instruction it will open apps, tap, swipe and run scripts on the phone for me.</p>
+            <div class="flex flex-wrap gap-2 mt-5"><span class="tag tag-pink">On-device LLM</span><span class="tag">llama.cpp</span><span class="tag">Graph RAG</span><span class="tag">Phone control</span></div>
           </article>
+        </div>
+      </div>
 
+      <div class="also" data-also>
+        <h3 class="also-title">Also built</h3>
+        <div class="also-grid">
           <!-- IN-THRUST -->
           <article class="card spot reveal" data-kind="hardware" style="--acc:#ffaa00">
             <p class="card-kicker">Capstone project · 2023</p>
@@ -2672,9 +2680,9 @@
       return { rows, close };
     }
 
-    function setupFilters(bar, rows, alsoBlock, closeRow) {
+    function setupFilters(bar, rows, alsoBlocks, closeRow) {
       const chips = [...bar.querySelectorAll('[data-filter]')];
-      const extras = alsoBlock ? [...alsoBlock.querySelectorAll('[data-kind]')] : [];
+      const extras = alsoBlocks.flatMap((block) => [...block.querySelectorAll('[data-kind]')]);
       const items = [...rows, ...extras];
       const matches = (el, filter) => filter === 'all' || (el.dataset.kind || '').split(/\s+/).includes(filter);
       chips.forEach((chip) => {
@@ -2695,7 +2703,7 @@
               el.hidden = !show;
             }
           });
-          if (alsoBlock) alsoBlock.hidden = !extras.some((el) => !el.hidden);
+          alsoBlocks.forEach((block) => { block.hidden = ![...block.querySelectorAll('[data-kind]')].some((el) => !el.hidden); });
         });
       });
     }
@@ -2893,7 +2901,7 @@
     const projectList = document.querySelector('[data-proj-list]');
     const projectRows = projectList ? setupProjects(projectList) : null;
     const projectFilter = document.querySelector('.proj-filter');
-    if (projectFilter && projectRows) setupFilters(projectFilter, projectRows.rows, document.querySelector('[data-also]'), projectRows.close);
+    if (projectFilter && projectRows) setupFilters(projectFilter, projectRows.rows, [...document.querySelectorAll('[data-also]')], projectRows.close);
     setupDisclosures(document);
     setupSpotlight([...document.querySelectorAll('.spot')]);
     setupDownloadFeedback();

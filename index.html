@@ -1475,10 +1475,122 @@
           </div>
         </article>
 
+        <!-- Agent House Rules -->
+        <article class="proj spot reveal" id="agent-house-rules" data-proj data-kind="ai" style="--acc:#ff007f">
+          <div class="proj-head">
+            <div class="proj-meta"><span class="proj-num">09</span><span class="proj-status"><i></i><span>Open source</span></span></div>
+            <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/agent-house-rules/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/agent-house-rules/01.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
+            <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="agent-house-rules-more">Agent House Rules</button></h3>
+            <ul class="proj-tags"><li>AI agents</li><li>Markdown</li><li>Open source</li></ul>
+            <p class="proj-line">The setup behind how I work with AI coding agents: one short rules file, one workspace manual, skills that load only when needed, and a handoff note in every project. Moving my own rules to it cut what loads at the start of every chat from 23.5 KB to 14.8 KB.</p>
+            <span class="proj-open" aria-hidden="true"><span class="when-closed">See 3 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+          </div>
+          <div class="more-panel proj-panel" id="agent-house-rules-more" role="region" aria-label="Agent House Rules details" hidden>
+            <div class="more-clip">
+              <div class="proj-body">
+                <div class="gal" data-gallery style="--acc:#ff007f" role="region" aria-roledescription="carousel" aria-label="The repo’s real files">
+                  <div class="gal-track" tabindex="0">
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: The four layers"><img src="media/shots/agent-house-rules/01.webp" width="1280" height="800" alt="The four layers" loading="lazy" decoding="async"></button>
+                      <figcaption><b>1</b><strong class="text-white font-semibold">Four layers.</strong> Global rules and the workspace manual load in every chat, under a size cap. Skills and project notes load only when they’re needed.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Before and after"><img src="media/shots/agent-house-rules/02.webp" width="1280" height="800" alt="Before and after" loading="lazy" decoding="async"></button>
+                      <figcaption><b>2</b><strong class="text-white font-semibold">Measured.</strong> My own rules before and after the move: 23.5 KB down to 14.8 KB at the start of every chat, and no rule lost.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Setup in any tool"><img src="media/shots/agent-house-rules/03.webp" width="1280" height="800" alt="Setup in any tool" loading="lazy" decoding="async"></button>
+                      <figcaption><b>3</b><strong class="text-white font-semibold">Any tool.</strong> The guide tells an agent where Claude Code, Codex and OpenCode keep rules and skills, and to check the docs for any other tool.</figcaption>
+                    </figure>
+                  </div>
+                  <div class="gal-ctrl">
+                    <button type="button" class="gal-btn gal-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <div class="gal-dots"></div>
+                    <button type="button" class="gal-btn gal-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="gal-icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="gal-icon-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
+                    <button type="button" class="gal-btn gal-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                  </div>
+                  <p class="gal-hint">The repo’s real files · tap a picture to enlarge</p>
+                </div>
+                <div class="proj-text">
+                  <p class="proj-lead">It's plain Markdown: a setup guide that a coding agent follows, plus four templates. My own workspace runs on it in Claude Code; the guide also lists where Codex and OpenCode keep their files, so one prompt can rebuild it on a new computer or in another tool.</p>
+                  <h4 class="proj-sub">How it works</h4>
+                  <ul class="proj-points">
+                    <li><b>Say it once.</b> Each rule lives in one file: rules for every chat in the global file, workspace rules in AGENTS.md, procedures in skills, project notes in the project.</li>
+                    <li><b>Size caps.</b> The two files that load every time have line and KB caps. A new rule that would go over has to replace or merge with an old one.</li>
+                    <li><b>Handoff notes.</b> Every project keeps a <code>session.md</code> with a “Start here” summary and a dated log, so a new chat picks up where the last one stopped.</li>
+                  </ul>
+                  <p class="proj-built"><span>Built with</span>Markdown · AGENTS.md · Agent Skills (SKILL.md) · Claude Code</p>
+                  <ul class="proj-facts"><li>Markdown only</li><li>Open source · MIT</li></ul>
+                  <div class="proj-actions">
+                    <a class="btn-ghost" href="https://github.com/R-Dilipkumar/agent-house-rules" target="_blank" rel="noopener">GitHub ↗</a>
+                    <button type="button" class="proj-close">Close</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Code Unslop -->
+        <article class="proj spot reveal" id="code-unslop" data-proj data-kind="ai" style="--acc:#ff007f">
+          <div class="proj-head">
+            <div class="proj-meta"><span class="proj-num">10</span><span class="proj-status"><i></i><span>Open source</span></span></div>
+            <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/code-unslop/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/code-unslop/01.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
+            <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="code-unslop-more">Code Unslop</button></h3>
+            <ul class="proj-tags"><li>AI agents</li><li>Markdown</li><li>Open source</li></ul>
+            <p class="proj-line">Cleans up a codebase an AI agent wrote in a hurry, without changing what it does: dead code, copied helpers and layers that only pass calls through. It writes down everything the app does before it touches anything.</p>
+            <span class="proj-open" aria-hidden="true"><span class="when-closed">See 3 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+          </div>
+          <div class="more-panel proj-panel" id="code-unslop-more" role="region" aria-label="Code Unslop details" hidden>
+            <div class="more-clip">
+              <div class="proj-body">
+                <div class="gal" data-gallery style="--acc:#ff007f" role="region" aria-roledescription="carousel" aria-label="The repo’s real files">
+                  <div class="gal-track" tabindex="0">
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Phase 0, the safety net"><img src="media/shots/code-unslop/01.webp" width="1280" height="800" alt="Phase 0, the safety net" loading="lazy" decoding="async"></button>
+                      <figcaption><b>1</b><strong class="text-white font-semibold">Safety net first.</strong> A clean branch, a line count, a written list of every screen, route and command, and tests for risky paths before any change.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Phase 2, the three tiers"><img src="media/shots/code-unslop/02.webp" width="1280" height="800" alt="Phase 2, the three tiers" loading="lazy" decoding="async"></button>
+                      <figcaption><b>2</b><strong class="text-white font-semibold">Three tiers.</strong> Safe deletions first, then merges of real copies, and rewrites only after I say yes.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Phase 3, the waves"><img src="media/shots/code-unslop/03.webp" width="1280" height="800" alt="Phase 3, the waves" loading="lazy" decoding="async"></button>
+                      <figcaption><b>3</b><strong class="text-white font-semibold">Small waves.</strong> One commit per kind of change, each one building and passing the tests, then the same count again and a report.</figcaption>
+                    </figure>
+                  </div>
+                  <div class="gal-ctrl">
+                    <button type="button" class="gal-btn gal-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <div class="gal-dots"></div>
+                    <button type="button" class="gal-btn gal-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="gal-icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="gal-icon-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
+                    <button type="button" class="gal-btn gal-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                  </div>
+                  <p class="gal-hint">The repo’s real files · tap a picture to enlarge</p>
+                </div>
+                <div class="proj-text">
+                  <p class="proj-lead">It's one SKILL.md in the open Agent Skills format, with no scripts. The workflow is inspired by Slopfix, a refactoring service by odra.dev.</p>
+                  <h4 class="proj-sub">How it works</h4>
+                  <ul class="proj-points">
+                    <li><b>Tools before judgement.</b> It runs the scanners the stack already has (Android Lint, knip, ruff, analyzers) before it judges anything by reading.</li>
+                    <li><b>Never golf the code.</b> Readable logic and “why” comments stay. Fewer lines is a result, not the goal.</li>
+                    <li><b>Before and after.</b> The report shows lines per language before and after, what was removed, and what couldn’t be tested.</li>
+                  </ul>
+                  <p class="proj-built"><span>Built with</span>Markdown · Agent Skills (SKILL.md) · Claude Code</p>
+                  <ul class="proj-facts"><li>Markdown only</li><li>Open source · MIT</li></ul>
+                  <div class="proj-actions">
+                    <a class="btn-ghost" href="https://github.com/R-Dilipkumar/code-unslop" target="_blank" rel="noopener">GitHub ↗</a>
+                    <button type="button" class="proj-close">Close</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <!-- Insta Search -->
         <article class="proj spot reveal" id="insta-search" data-proj data-kind="ai" data-release-repo="R-Dilipkumar/insta-search" style="--acc:#ff007f">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">09</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">11</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/insta-search/04.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/insta-search/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="insta-search-more">Insta Search</button></h3>
             <ul class="proj-tags"><li>MCP server</li><li>Claude skill</li><li>Python</li></ul>
@@ -1545,7 +1657,7 @@
         <!-- Mouse Config -->
         <article class="proj spot reveal" id="mouse-config" data-proj data-kind="windows" data-release-repo="R-Dilipkumar/universal-mouse-config" style="--acc:#ffaa00">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">10</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">12</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/mouse-config/04.webp" width="1164" height="752" alt="" loading="lazy" decoding="async"><img src="media/shots/mouse-config/01.webp" width="1164" height="752" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="mouse-config-more">Mouse Config</button></h3>
             <ul class="proj-tags"><li>Windows</li><li>C#</li><li>USB HID</li></ul>
@@ -1608,7 +1720,7 @@
         <!-- Job Form Autofill -->
         <article class="proj spot reveal" id="job-form-autofill" data-proj data-kind="web" data-release-repo="R-Dilipkumar/job-form-autofill" style="--acc:#ffaa00">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">11</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">13</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/job-form-autofill/03.webp" width="1164" height="728" alt="" loading="lazy" decoding="async"><img src="media/shots/job-form-autofill/01.webp" width="1164" height="728" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="job-form-autofill-more">Job Form Autofill</button></h3>
             <ul class="proj-tags"><li>Chrome extension</li><li>JavaScript</li><li>No AI</li></ul>

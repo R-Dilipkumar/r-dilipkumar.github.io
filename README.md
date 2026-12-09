@@ -33,11 +33,13 @@ All six are open source (MIT) and run on Android 10+. Net One Tap started as a [
 |---|---|---|
 | **ASIAN MOBA 5v5 Tournament** | Sign-ups, team forming and brackets for a Mobile Legends (MLBB) 5v5 tournament, in one phone-friendly web app. Players upload stats screenshots that Gemini 3 Flash (Vertex AI) reads and checks, pay by UPI, form teams with a 6-digit code, check in for matches and report results with screenshots. Admins run payments, reviews, refunds, seeded brackets (shown as a tree), disputes, match-day alerts and emergency substitutes. Built with React, TypeScript and Firebase (Auth, Firestore, Storage, Cloud Functions). | [Open app](https://sea-moba-tournament.web.app) |
 
-## AI Tools for Claude
+## AI Agent Setup and Skills
 
 | Tool | What it does | Links |
 |---|---|---|
 | **Preflight Agent Skill** | Makes AI coding agents (Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor) research before they build: official docs, deprecation, device support and licence. After every bug it saves one short "before doing X, check Y" lesson for the next project, and keeps a `session.md` per project. Plain Markdown in the open Agent Skills (SKILL.md) format. | [GitHub](https://github.com/R-Dilipkumar/preflight-agent-skill) · [Download skill](https://github.com/R-Dilipkumar/preflight-agent-skill/releases/latest/download/preflight.skill) |
+| **Agent House Rules** | A lean, portable rules setup for AI coding agents: one short global rules file, one workspace manual, skills that load only when needed, and a session.md handoff in every project, with size caps. Moving my own rules to it cut what loads at the start of a chat from 23.5 KB to 14.8 KB. Markdown only. | [GitHub](https://github.com/R-Dilipkumar/agent-house-rules) |
+| **Code Unslop** | An agent skill that cleans up a codebase without changing what it does: it writes down what the app does, runs the stack's own scanners first, then removes dead code and merges real copies in small commits, with a before and after report. Markdown only. | [GitHub](https://github.com/R-Dilipkumar/code-unslop) |
 | **Insta Search** | Lets Claude read Instagram reels: the caption, the speech as timed text (faster-whisper, on your PC) and only the frames that matter, then write checked research notes with a build prompt per idea. A local MCP server (Python, yt-dlp, ffmpeg) plus a Claude skill. Reels are read logged out. The turning letters of the name at the top of the site came from its notes. | [GitHub](https://github.com/R-Dilipkumar/insta-search) · [Research page](https://r-dilipkumar.github.io/insta-search/research.html) · [Release](https://github.com/R-Dilipkumar/insta-search/releases/latest) |
 
 ---

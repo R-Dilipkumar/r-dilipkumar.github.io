@@ -64,6 +64,8 @@
       inset: 0;
       width: 100vw;
       height: 100vh;
+      /* The large viewport height stays put while a phone's address bar slides in and out */
+      height: 100lvh;
       z-index: 0;
       pointer-events: none;
     }
@@ -3107,35 +3109,41 @@
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
     // Phones draw at most 1.5x pixels: the same look, much less GPU work and battery
     const pixelRatio = () => Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2);
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    let canvasWidth = canvas.clientWidth;
+    let canvasHeight = canvas.clientHeight;
     renderer.setPixelRatio(pixelRatio());
+    renderer.setSize(canvasWidth, canvasHeight, false);
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x030305, 0.0006);
 
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 3000);
+    const camera = new THREE.PerspectiveCamera(60, canvasWidth / canvasHeight, 1, 3000);
     // Start camera far away for the "fly in" effect
     camera.position.set(0, 0, 1000); 
 
     // Target tracking for scroll
     let scrollY = window.scrollY || 0;
-    let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    
-    window.addEventListener('scroll', () => {
-      scrollY = window.scrollY;
-      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    }, { passive: true });
+    // Measured against the canvas height, not the visible height, so a phone's address bar doesn't jolt the scene
+    const measureMaxScroll = () => Math.max(1, document.documentElement.scrollHeight - canvasHeight);
+    let maxScroll = measureMaxScroll();
+
+    window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
+    new ResizeObserver(() => { maxScroll = measureMaxScroll(); }).observe(document.body);
 
     // Glitch-Free Resizing with requestAnimationFrame Throttle
     let resizeRafId = null;
     function handleResize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const ratio = pixelRatio();
+      if (width === canvasWidth && height === canvasHeight && ratio === renderer.getPixelRatio()) return;
+      canvasWidth = width;
+      canvasHeight = height;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(pixelRatio());
-      maxScroll = Math.max(1, document.documentElement.scrollHeight - height);
+      if (ratio !== renderer.getPixelRatio()) renderer.setPixelRatio(ratio);
+      renderer.setSize(width, height, false);
+      maxScroll = measureMaxScroll();
       resizeRipple(width, height);
     }
 
@@ -3336,7 +3344,7 @@
     const rippleMat = new THREE.ShaderMaterial({
       uniforms: {
         uTex: { value: rippleTarget.texture },
-        uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+        uRes: { value: new THREE.Vector2(canvasWidth, canvasHeight) },
         uTime: { value: 0 },
         uDrops: { value: rippleDrops },
       },
@@ -3456,7 +3464,7 @@
       }
 
       // 2. Scroll Parallax & Camera Dive (Surprise Mechanic)
-      const scrollPercent = smoothScrollY / (maxScroll || 1);
+      const scrollPercent = Math.min(1, smoothScrollY / (maxScroll || 1));
 
       // As user scrolls down, the camera flies FORWARD through the space
       // moving from z=800 down to z=-200, passing through the objects!

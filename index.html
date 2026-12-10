@@ -438,7 +438,7 @@
       background: radial-gradient(circle, color-mix(in srgb, var(--acc, #00f3ff) 15%, transparent), transparent 62%);
       transform: translate(var(--mx, -999px), var(--my, -999px)); opacity: 0; transition: opacity 0.4s; pointer-events: none;
     }
-    .spot.is-lit::after { opacity: 1; }
+    .spot.is-lit::after, .spot.is-current::after { opacity: 1; }
 
     .card {
       position: relative; min-width: 0; padding: 1.5rem; border-radius: 22px;
@@ -497,8 +497,8 @@
       content: ''; position: absolute; left: 0; top: 1.25rem; bottom: 1.25rem; width: 3px; border-radius: 0 3px 3px 0;
       background: var(--acc); opacity: 0.55; transform: scaleY(0.3); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
     }
-    .proj:has(.proj-head:hover)::before, .proj.is-open::before { transform: scaleY(1); opacity: 1; }
-    .proj:has(.proj-head:hover) { border-color: color-mix(in srgb, var(--acc) 30%, transparent); }
+    .proj.is-current::before, .proj.is-open::before { transform: scaleY(1); opacity: 1; }
+    .proj.is-current { border-color: color-mix(in srgb, var(--acc) 30%, transparent); }
     .proj.is-open {
       background: rgba(6, 6, 10, 0.88); border-color: color-mix(in srgb, var(--acc) 40%, transparent);
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 40px color-mix(in srgb, var(--acc) 10%, transparent);
@@ -514,7 +514,7 @@
     }
     .proj-meta { grid-area: meta; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.6rem; }
     .proj-num { font-family: 'Anton', sans-serif; font-size: 1.5rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5); transition: -webkit-text-stroke-color 0.3s, color 0.3s; }
-    .proj-head:hover .proj-num, .proj.is-open .proj-num { -webkit-text-stroke-color: var(--acc); }
+    .proj.is-current .proj-num, .proj.is-open .proj-num { -webkit-text-stroke-color: var(--acc); }
     .proj-status {
       display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.28rem 0.6rem; border-radius: 999px; color: var(--acc);
       border: 1px solid color-mix(in srgb, var(--acc) 35%, transparent); background: color-mix(in srgb, var(--acc) 8%, transparent);
@@ -537,7 +537,7 @@
       border: 1px solid color-mix(in srgb, var(--acc) 50%, transparent);
       transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s, color 0.3s;
     }
-    .proj-head:hover .proj-open-icon { background: color-mix(in srgb, var(--acc) 16%, transparent); }
+    .proj.is-current .proj-open-icon { background: color-mix(in srgb, var(--acc) 16%, transparent); }
     .proj.is-open .proj-open-icon { transform: rotate(45deg); background: var(--acc); color: #030305; }
 
     .proj-fan { grid-area: fan; position: relative; align-self: center; width: 5.4rem; height: 6.6rem; }
@@ -549,15 +549,26 @@
     .proj-fan img:nth-child(1) { transform: translateX(-36%) rotate(-11deg) scale(0.9); }
     .proj-fan img:nth-child(2) { transform: translateX(36%) rotate(11deg) scale(0.9); }
     .proj-fan img:nth-child(3) { z-index: 1; transform: none; }
-    .proj-head:hover .proj-fan img:nth-child(1), .proj.is-open .proj-fan img:nth-child(1) { transform: translateX(-66%) rotate(-19deg) scale(0.94); }
-    .proj-head:hover .proj-fan img:nth-child(2), .proj.is-open .proj-fan img:nth-child(2) { transform: translateX(66%) rotate(19deg) scale(0.94); }
-    .proj-head:hover .proj-fan img:nth-child(3), .proj.is-open .proj-fan img:nth-child(3) { transform: translateY(-5px) scale(1.05); }
+    .proj.is-current .proj-fan img:nth-child(1), .proj.is-open .proj-fan img:nth-child(1) { transform: translateX(-66%) rotate(-19deg) scale(0.94); }
+    .proj.is-current .proj-fan img:nth-child(2), .proj.is-open .proj-fan img:nth-child(2) { transform: translateX(66%) rotate(19deg) scale(0.94); }
+    .proj.is-current .proj-fan img:nth-child(3), .proj.is-open .proj-fan img:nth-child(3) { transform: translateY(-5px) scale(1.05); }
     .proj-fan.wide { width: 6.6rem; height: 5rem; }
     .proj-fan.wide img { width: 5.4rem; margin-left: -2.7rem; bottom: 0.4rem; transform-origin: 50% 50%; }
     .proj-fan.wide img:nth-child(1) { transform: translate(-14%, -16%) rotate(-7deg) scale(0.94); }
     .proj-fan.wide img:nth-child(2) { z-index: 1; transform: translate(10%, 6%) rotate(3deg); }
-    .proj-head:hover .proj-fan.wide img:nth-child(1), .proj.is-open .proj-fan.wide img:nth-child(1) { transform: translate(-26%, -26%) rotate(-11deg) scale(0.96); }
-    .proj-head:hover .proj-fan.wide img:nth-child(2), .proj.is-open .proj-fan.wide img:nth-child(2) { transform: translate(16%, 10%) rotate(5deg) scale(1.04); }
+    .proj.is-current .proj-fan.wide img:nth-child(1), .proj.is-open .proj-fan.wide img:nth-child(1) { transform: translate(-26%, -26%) rotate(-11deg) scale(0.96); }
+    .proj.is-current .proj-fan.wide img:nth-child(2), .proj.is-open .proj-fan.wide img:nth-child(2) { transform: translate(16%, 10%) rotate(5deg) scale(1.04); }
+    @media (hover: hover) {
+      .proj:has(.proj-head:hover)::before { transform: scaleY(1); opacity: 1; }
+      .proj:has(.proj-head:hover) { border-color: color-mix(in srgb, var(--acc) 30%, transparent); }
+      .proj-head:hover .proj-num { -webkit-text-stroke-color: var(--acc); }
+      .proj-head:hover .proj-open-icon { background: color-mix(in srgb, var(--acc) 16%, transparent); }
+      .proj-head:hover .proj-fan img:nth-child(1) { transform: translateX(-66%) rotate(-19deg) scale(0.94); }
+      .proj-head:hover .proj-fan img:nth-child(2) { transform: translateX(66%) rotate(19deg) scale(0.94); }
+      .proj-head:hover .proj-fan img:nth-child(3) { transform: translateY(-5px) scale(1.05); }
+      .proj-head:hover .proj-fan.wide img:nth-child(1) { transform: translate(-26%, -26%) rotate(-11deg) scale(0.96); }
+      .proj-head:hover .proj-fan.wide img:nth-child(2) { transform: translate(16%, 10%) rotate(5deg) scale(1.04); }
+    }
     .js .proj-fan img, .js .gal-slide img { opacity: 0; }
     .js .proj-fan img.is-loaded, .js .gal-slide img.is-loaded { opacity: 1; }
     .gal-slide img { transition: opacity 0.4s; }
@@ -671,6 +682,10 @@
       position: absolute; left: 50%; top: 0; width: 2px; height: 100%; margin-left: -1px; border-radius: 2px; pointer-events: none;
       background: linear-gradient(to bottom, #00f3ff, #ff007f 55%, #ffaa00); transform-origin: top; transform: scaleY(var(--p, 0));
     }
+    @supports (animation-timeline: scroll()) {
+      .rail-fill { animation: fx-rail-fill 1ms linear both; animation-timeline: scroll(root block); }
+    }
+    @keyframes fx-rail-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
     .rail-marks { position: absolute; inset: 0; pointer-events: none; }
     .rail-mark { position: absolute; left: 50%; top: 0; width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; transform: translateY(var(--y, 0px)); }
     .rail-mark::before {
@@ -2749,21 +2764,20 @@
       const rows = [...list.querySelectorAll('[data-proj]')];
       const siteHeader = document.getElementById('site-header');
       let openRow = null;
-      let openRowOnScreen = false;
+      let currentRow = null;
 
       const headerGap = () => (siteHeader ? siteHeader.getBoundingClientRect().bottom : 0) + 14;
       const glide = (top) => window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'instant' : 'smooth' });
       const syncFocus = () => {
-        const focused = Boolean(openRow) && openRowOnScreen;
+        const focused = Boolean(openRow) && currentRow === openRow;
         list.classList.toggle('has-open', focused);
         document.body.classList.toggle('is-focus', focused);
       };
 
-      const watcher = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => { if (entry.target === openRow) openRowOnScreen = entry.isIntersecting; });
+      trackCurrentRow(list, rows, (row) => {
+        currentRow = row;
         syncFocus();
-      }, { rootMargin: '-25% 0px -25% 0px' });
-      rows.forEach((row) => watcher.observe(row));
+      });
 
       function close(row, instant) {
         row.classList.remove('is-open');
@@ -2781,7 +2795,6 @@
           if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
         }
         openRow = row;
-        openRowOnScreen = true;
         row.classList.add('is-open');
         row.querySelector('.proj-toggle').setAttribute('aria-expanded', 'true');
         setDisclosure(row.querySelector('.proj-panel'), true);
@@ -2861,6 +2874,48 @@
         el.addEventListener('pointerenter', () => el.classList.add('is-lit'));
         el.addEventListener('pointerleave', () => el.classList.remove('is-lit'));
       });
+    }
+
+    function trackCurrentRow(list, rows, onChange) {
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      let current = null;
+      let frame = 0;
+      const aimGlow = (row) => {
+        if (canHover && row.matches(':hover')) return;
+        const box = row.getBoundingClientRect();
+        const target = row.querySelector('.proj-fan')?.getBoundingClientRect() ?? box;
+        row.style.setProperty('--mx', `${Math.round(target.left + target.width / 2 - box.left)}px`);
+        row.style.setProperty('--my', `${Math.round(target.top + target.height / 2 - box.top)}px`);
+      };
+      const pick = () => {
+        frame = 0;
+        const middle = window.innerHeight / 2;
+        let nearest = null;
+        let nearestGap = Infinity;
+        rows.forEach((row) => {
+          if (row.hidden) return;
+          const box = row.getBoundingClientRect();
+          const gap = Math.max(0, box.top - middle, middle - box.bottom);
+          if (gap < nearestGap) {
+            nearest = row;
+            nearestGap = gap;
+          }
+        });
+        const next = nearestGap < middle ? nearest : null;
+        if (next === current) return;
+        current?.classList.remove('is-current');
+        current = next;
+        if (current) {
+          aimGlow(current);
+          current.classList.add('is-current');
+        }
+        onChange(current);
+      };
+      const refresh = () => { if (!frame) frame = requestAnimationFrame(pick); };
+      window.addEventListener('scroll', refresh, { passive: true });
+      window.addEventListener('resize', refresh);
+      new ResizeObserver(refresh).observe(list);
+      refresh();
     }
 
     function setupDownloadFeedback() {
@@ -3081,6 +3136,7 @@
       renderer.setSize(width, height);
       renderer.setPixelRatio(pixelRatio());
       maxScroll = Math.max(1, document.documentElement.scrollHeight - height);
+      resizeRipple(width, height);
     }
 
     window.addEventListener('resize', () => {
@@ -3267,6 +3323,104 @@
     const clock = new THREE.Clock();
     let introProgress = 0;
 
+    const neuralDayColor = new THREE.Color(0x00f3ff);
+    const neuralNightColor = new THREE.Color(0x2a6bff);
+
+    const RIPPLE_SLOTS = 8;
+    const RIPPLE_LIFE_S = 2.4;
+    const rippleDrops = Array.from({ length: RIPPLE_SLOTS }, () => new THREE.Vector3(0, 0, -100));
+    const rippleBufferSize = renderer.getDrawingBufferSize(new THREE.Vector2());
+    // Multisampling keeps the scene's thin lines smooth while it is drawn through the ripple pass (WebGL2 only)
+    const RippleTarget = renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget ? THREE.WebGLMultisampleRenderTarget : THREE.WebGLRenderTarget;
+    const rippleTarget = new RippleTarget(rippleBufferSize.x, rippleBufferSize.y);
+    const rippleMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTex: { value: rippleTarget.texture },
+        uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+        uTime: { value: 0 },
+        uDrops: { value: rippleDrops },
+      },
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+      fragmentShader: `
+        uniform sampler2D uTex;
+        uniform vec2 uRes;
+        uniform float uTime;
+        uniform vec3 uDrops[${RIPPLE_SLOTS}];
+        varying vec2 vUv;
+        void main() {
+          vec2 px = vec2(vUv.x, 1.0 - vUv.y) * uRes;
+          vec2 shift = vec2(0.0);
+          float crest = 0.0;
+          for (int i = 0; i < ${RIPPLE_SLOTS}; i++) {
+            float age = uTime - uDrops[i].z;
+            if (age < 0.0 || age > ${RIPPLE_LIFE_S.toFixed(1)}) continue;
+            vec2 d = px - uDrops[i].xy;
+            float r = length(d);
+            float front = age * 300.0;
+            float q = (r - front) / 60.0;
+            float band = exp(-q * q) * smoothstep(0.0, 20.0, r);
+            float wave = sin((r - front) * 0.16) * exp(-age * 1.2) * band;
+            shift += d / max(r, 1.0) * wave * 10.0;
+            crest += max(wave, 0.0);
+          }
+          vec4 base = texture2D(uTex, vUv - vec2(shift.x, -shift.y) / uRes);
+          float glow = min(crest, 1.0) * 0.3;
+          gl_FragColor = vec4(base.rgb + vec3(0.0, 0.953, 1.0) * glow, base.a + glow * (1.0 - base.a));
+        }`,
+      blending: THREE.NoBlending,
+      depthTest: false,
+      depthWrite: false,
+    });
+    const rippleScene = new THREE.Scene();
+    rippleScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), rippleMat));
+    const rippleCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    let rippleSlot = 0;
+    let rippleUntil = -1;
+
+    function dropRipple(x, y) {
+      const t = clock.getElapsedTime();
+      rippleDrops[rippleSlot].set(x, y, t);
+      rippleSlot = (rippleSlot + 1) % RIPPLE_SLOTS;
+      rippleUntil = t + RIPPLE_LIFE_S;
+    }
+
+    function resizeRipple(width, height) {
+      renderer.getDrawingBufferSize(rippleBufferSize);
+      rippleTarget.setSize(rippleBufferSize.x, rippleBufferSize.y);
+      rippleMat.uniforms.uRes.value.set(width, height);
+    }
+
+    let lastPointerType = 'mouse';
+    window.addEventListener('pointerdown', (e) => { lastPointerType = e.pointerType; }, { capture: true, passive: true });
+    // Capture phase: some buttons stop their clicks from bubbling. A keyboard click (detail 0) has no position.
+    window.addEventListener('click', (e) => {
+      if (e.detail > 0 && lastPointerType !== 'mouse') dropRipple(e.clientX, e.clientY);
+    }, { capture: true, passive: true });
+
+    const MOUSE_REST_MS = 1000;
+    let mouseRestTimer = 0;
+    let mouseResting = false;
+    let mouseRestX = -1e4;
+    let mouseRestY = -1e4;
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      // Moves under 4 px are hand jitter or the browser's own move after a scroll, not the visitor moving on
+      if (Math.hypot(e.clientX - mouseRestX, e.clientY - mouseRestY) < 4) return;
+      if (mouseResting) dropRipple(e.clientX, e.clientY);
+      mouseResting = false;
+      mouseRestX = e.clientX;
+      mouseRestY = e.clientY;
+      clearTimeout(mouseRestTimer);
+      mouseRestTimer = setTimeout(() => {
+        mouseResting = true;
+        dropRipple(mouseRestX, mouseRestY);
+      }, MOUSE_REST_MS);
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => {
+      clearTimeout(mouseRestTimer);
+      mouseResting = false;
+    });
+
     function animate() {
       requestAnimationFrame(animate);
       // Skip drawing while the contact panel or video covers the page
@@ -3314,6 +3468,13 @@
       // Rotate the whole master group slightly based on scroll
       masterGroup.rotation.y = scrollPercent * Math.PI * 0.5;
       masterGroup.rotation.x = scrollPercent * Math.PI * 0.2;
+
+      const night = Math.min(1, Math.max(0, scrollPercent));
+      cosmicMat.opacity = 0.6 + 0.3 * night;
+      neuralMat.color.copy(neuralDayColor).lerp(neuralNightColor, 0.45 * night);
+      neuralLineMat.color.copy(neuralMat.color);
+      pinkMat.opacity = 0.6 - 0.2 * night;
+      scene.fog.density = 0.0006 + 0.0003 * night;
 
       const focusTarget = document.body.classList.contains('is-focus') ? 0.4 : 1;
       focusLevel += (focusTarget - focusLevel) * ease(0.06);
@@ -3423,7 +3584,7 @@
         }
         // Sine wave opacity: fades in and out smoothly
         const alpha = Math.sin(c.userData.life * Math.PI);
-        c.userData.faceMat.opacity = alpha * 0.3;
+        c.userData.faceMat.opacity = alpha * (0.3 + 0.15 * night);
         c.userData.edgeMat.opacity = alpha * 0.9;
       });
 
@@ -3464,7 +3625,15 @@
         }
       });
 
-      renderer.render(scene, camera);
+      if (time < rippleUntil) {
+        rippleMat.uniforms.uTime.value = time;
+        renderer.setRenderTarget(rippleTarget);
+        renderer.render(scene, camera);
+        renderer.setRenderTarget(null);
+        renderer.render(rippleScene, rippleCamera);
+      } else {
+        renderer.render(scene, camera);
+      }
     }
 
     // The background keeps moving even when the visitor asks for reduced motion (Dilipkumar's choice, 2026-11-08)

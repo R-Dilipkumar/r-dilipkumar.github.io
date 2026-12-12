@@ -123,22 +123,6 @@
     }
 
     :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid #00f3ff; outline-offset: 3px; }
-    .hire { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; padding: 0.6rem 0.6rem 0.6rem 1.1rem; max-width: 100%; width: fit-content; border-radius: 22px; border: 1px solid rgba(0, 243, 255, 0.45); background: rgba(3, 3, 5, 0.72); }
-    .hire-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.85rem; font-family: 'Space Mono', monospace; font-size: 0.78rem; letter-spacing: 0.04em; color: #e5e7eb; }
-    .hire-line b { color: #00f3ff; text-transform: uppercase; letter-spacing: 0.14em; }
-    .hire-line > span:not(.hire-dot)::before { content: '·'; margin-right: 0.85rem; color: #6b7280; }
-    .hire-line > span:nth-of-type(2)::before { content: none; }
-    .hire-dot { width: 8px; height: 8px; border-radius: 50%; background: #00f3ff; box-shadow: 0 0 10px #00f3ff; flex-shrink: 0; }
-    .hire-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .hire-btn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgba(0, 243, 255, 0.6); color: #00f3ff; font-family: 'Space Mono', monospace; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: background-color 0.25s, color 0.25s; }
-    .hire-btn:hover, .hire-btn:focus-visible { background: rgba(0, 243, 255, 0.14); outline: 2px solid #00f3ff; outline-offset: 2px; }
-    .hire-btn-solid { background: #00f3ff; color: #030305; }
-    .hire-btn-solid:hover, .hire-btn-solid:focus-visible { background: #fff; color: #030305; }
-    @media (max-width: 639px) {
-      .hire { padding: 0.85rem; border-radius: 18px; }
-      .hire-line > span:not(.hire-dot)::before { content: none; }
-      .hire-line > span:not(.hire-dot) { flex-basis: 100%; }
-    }
 
     .hero-role { font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #fff; font-size: clamp(1.05rem, 2.4vw, 1.75rem); margin-bottom: 1.1rem; }
     .hero-intro { max-width: 46rem; font-size: clamp(1.02rem, 1.6vw, 1.25rem); line-height: 1.6; color: #e5e7eb; text-shadow: 0 1px 2px #030305, 0 0 14px rgba(3, 3, 5, 0.9); }
@@ -163,7 +147,6 @@
     @media (min-width: 1280px) {
       #about { position: relative; }
       .hero-demo { position: absolute; right: 2rem; top: 7rem; margin: 0; width: min(clamp(14rem, 19vw, 18.5rem), calc((100vh - 12rem) * 0.42)); }
-      #about .hire { max-width: calc(100% - clamp(14rem, 19vw, 18.5rem) - 4rem); }
     }
 
     /* Text that sits straight on the bright background gets a soft dark halo so it stays readable */
@@ -850,13 +833,10 @@
     <!-- HERO SECTION -->
     <section id="about" data-rail-label="Intro" data-rail-color="#00f3ff" class="min-h-[88vh] flex flex-col justify-center px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto pt-28 pb-12 relative min-w-0 w-full">
       <div class="max-w-5xl min-w-0 w-full">
-        <div class="hire">
-          <p class="hire-line"><span class="hire-dot" aria-hidden="true"></span><b>Open to work</b><span>Junior software / AI roles</span><span>Bengaluru, Hyderabad or remote</span><span>Can join immediately</span></p>
-          <div class="hire-actions">
-            <a href="media/Dilipkumar_Ravichandran_Resume.pdf" class="hire-btn hire-btn-solid" download>Resume (PDF) <span aria-hidden="true">↓</span></a>
-            <a href="mailto:rdilipkumar2203@gmail.com?subject=Hi%20Dilipkumar" class="hire-btn">Email</a>
-          </div>
-        </div>
+        <a href="#contact" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-neonCyan/40 bg-[#030305]/60 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-neonCyan hover:bg-neonCyan/10 transition-colors">
+          <span class="w-2 h-2 rounded-full bg-neonCyan animate-pulse flex-shrink-0"></span>
+          Open to work
+        </a>
 
         <h1 class="relative flex flex-col mt-6 mb-5 min-w-0" data-follow-title>
           <span class="sr-only">Dilipkumar Ravichandran</span>
@@ -869,7 +849,7 @@
         <p class="hero-intro"><span class="text-white font-semibold">I build Android apps and AI agents, most of them running offline on the phone.</span><br>Before that, ten months as a NetSuite developer at Zenardy.</p>
 
         <!-- Edit by hand: the date and the one line after it. -->
-        <p class="hero-now" id="now"><span class="hero-now-tag">Now</span><time datetime="2026-12-13">13 Dec 2026</time><span class="hero-now-text">[Fill in: what you're working on this week]</span></p>
+        <p class="hero-now" id="now"><span class="hero-now-tag">Now</span><time datetime="2026-12-13">13 Dec 2026</time><span class="hero-now-text">Released Rodeai v0.2.1: timers that really start, and honest replies when you say no.</span></p>
 
         <a href="#projects" class="hero-shipped">
           <span class="hero-shipped-tag"><i></i>Released</span>
@@ -881,6 +861,9 @@
           <button type="button" data-contact-open aria-haspopup="dialog" class="btn-cyber">
             <span>Get in touch</span>
           </button>
+          <a href="media/Dilipkumar_Ravichandran_Resume.pdf" download class="inline-flex items-center gap-2 min-h-[52px] font-mono text-xs sm:text-sm uppercase tracking-widest font-bold text-neonCyan border border-neonCyan/60 bg-[#030305]/50 hover:bg-neonCyan hover:text-void px-5 sm:px-6 rounded-full transition-all hover:shadow-[0_0_25px_rgba(0,243,255,0.5)]">
+            Download resume ↓
+          </a>
         </div>
         <div class="flex flex-wrap items-center gap-x-5 sm:gap-x-8 mt-3 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest">
           <button type="button" data-contact-open aria-haspopup="dialog" class="text-gray-300 hover:text-neonCyan transition-colors py-3">

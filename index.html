@@ -822,7 +822,7 @@
 
         <a href="#projects" class="hero-shipped">
           <span class="hero-shipped-tag"><i></i>Released</span>
-          <span>Eleven projects you can download or open today: six Android apps, a Windows mouse tool, a Chrome extension for job forms, two tools for Claude and a tournament web app.</span>
+          <span>Twelve projects you can download or open today: seven Android apps, a Windows mouse tool, a Chrome extension for job forms, two tools for Claude and a tournament web app.</span>
           <span class="hero-shipped-go">See them <span aria-hidden="true">↓</span></span>
         </a>
 
@@ -867,10 +867,85 @@
 
       <div class="proj-list" data-proj-list>
 
+        <!-- Rodeai (Offline Android Harness) -->
+        <article class="proj spot reveal" id="rodeai" data-proj data-kind="android ai" data-release-repo="R-Dilipkumar/offline-android-harness" style="--acc:#00f3ff">
+          <div class="proj-head">
+            <div class="proj-meta"><span class="proj-num">01</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-fan" aria-hidden="true"><img src="media/shots/rodeai/01.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/rodeai/02.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/rodeai/07.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
+            <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="rodeai-more">Rodeai</button></h3>
+            <ul class="proj-tags"><li>Android</li><li>Local LLM</li><li>Offline</li></ul>
+            <p class="proj-line">A private AI assistant that runs on the phone and uses it for me: it opens apps, changes settings and writes messages. I wanted one that never sends my phone to a server.</p>
+            <span class="proj-open" aria-hidden="true"><span class="when-closed">See 7 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+          </div>
+          <div class="more-panel proj-panel" id="rodeai-more" role="region" aria-label="Rodeai details" hidden>
+            <div class="more-clip">
+              <div class="proj-body">
+                <div class="gal" data-gallery style="--acc:#00f3ff" role="region" aria-roledescription="carousel" aria-label="Rodeai 0.2 running on my phone">
+                  <div class="gal-track" tabindex="0">
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: A chat turning the flashlight on and off and reading the battery"><img src="media/shots/rodeai/01.webp" width="405" height="900" alt="A chat turning the flashlight on and off and reading the battery" loading="lazy" decoding="async"></button>
+                      <figcaption><b>1</b><strong class="text-white font-semibold">Plain English.</strong> “Turn on the flashlight” is one step and about 6 seconds, all on the phone.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: A new chat recalling an earlier battery question from saved chats"><img src="media/shots/rodeai/02.webp" width="405" height="900" alt="A new chat recalling an earlier battery question from saved chats" loading="lazy" decoding="async"></button>
+                      <figcaption><b>2</b><strong class="text-white font-semibold">It remembers.</strong> In a new chat it searched my saved chats to tell me what I asked earlier.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Tools tab: what it can reach and the tools the chat made"><img src="media/shots/rodeai/03.webp" width="405" height="900" alt="Tools tab: what it can reach and the tools the chat made" loading="lazy" decoding="async"></button>
+                      <figcaption><b>3</b><strong class="text-white font-semibold">Tools.</strong> What it can reach on this phone, and the tools the chat made for itself.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: The Log with each request and tool call"><img src="media/shots/rodeai/04.webp" width="405" height="900" alt="The Log with each request and tool call" loading="lazy" decoding="async"></button>
+                      <figcaption><b>4</b><strong class="text-white font-semibold">Nothing hidden.</strong> The Log keeps every request and tool call, with what went in and what came back.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Settings with Models at the top and six themes"><img src="media/shots/rodeai/05.webp" width="405" height="900" alt="Settings with Models at the top and six themes" loading="lazy" decoding="async"></button>
+                      <figcaption><b>5</b><strong class="text-white font-semibold">Settings.</strong> Models sits at the top, then six themes and a text size.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Models page with the model in use and add your own GGUF"><img src="media/shots/rodeai/06.webp" width="405" height="900" alt="Models page with the model in use and add your own GGUF" loading="lazy" decoding="async"></button>
+                      <figcaption><b>6</b><strong class="text-white font-semibold">Models.</strong> Gemma 4 E4B in one download, or any GGUF model file you add.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: The same chat in the Catppuccin Latte theme"><img src="media/shots/rodeai/07.webp" width="405" height="900" alt="The same chat in the Catppuccin Latte theme" loading="lazy" decoding="async"></button>
+                      <figcaption><b>7</b><strong class="text-white font-semibold">Six themes.</strong> The same chat in Catppuccin Latte. Terminal is the default.</figcaption>
+                    </figure>
+                  </div>
+                  <div class="gal-ctrl">
+                    <button type="button" class="gal-btn gal-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <div class="gal-dots"></div>
+                    <button type="button" class="gal-btn gal-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="gal-icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="gal-icon-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
+                    <button type="button" class="gal-btn gal-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                  </div>
+                  <p class="gal-hint">Rodeai 0.2 running on my phone · tap a picture to enlarge</p>
+                </div>
+                <div class="proj-text">
+                  <p class="proj-lead">Ask in plain words, typed or spoken, and a language model on the phone does it through tools you can see: turn on the flashlight, open an app, find a contact, write a message. No cloud, no account, no root.</p>
+                  <h4 class="proj-sub">How it works</h4>
+                  <ul class="proj-points">
+                    <li><b>A model on the phone.</b> Gemma 4 E4B, a 4-bit GGUF file, runs through llama.cpp, called from Kotlin over JNI. A one-step request takes about 5 to 15 seconds.</li>
+                    <li><b>Tools it builds itself.</b> It starts with ten built-in tools. Ask for something new, like “call mom”, and it works out how from those and saves it as a tool for next time.</li>
+                    <li><b>You stay in charge.</b> It asks before sending, calling, deleting or tapping in other apps. Every step shows under the reply, and the Log keeps everything.</li>
+                    <li><b>Memory as plain files.</b> A memory note and saved chats are Markdown files on the phone, searched with SQLite full-text search, so it can recall earlier chats.</li>
+                  </ul>
+                  <p class="proj-built"><span>Built with</span>Gemma 4 · llama.cpp (JNI) · Kotlin · Jetpack Compose · Accessibility service · Shizuku · SQLite FTS5</p>
+                  <ul class="proj-facts"><li>Runs fully offline</li><li>Android 12+</li><li>Open source · MIT</li></ul>
+                  <div class="proj-actions">
+                    <a class="btn-ghost" href="https://github.com/R-Dilipkumar/offline-android-harness" target="_blank" rel="noopener">GitHub ↗</a>
+                    <a class="btn-solid" data-release-download href="https://github.com/R-Dilipkumar/offline-android-harness/releases/latest">Download APK <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
+                    <button type="button" class="proj-close">Close</button>
+                  </div>
+                  <p class="proj-release" data-release-info>Latest release on GitHub</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <!-- LiveSub -->
         <article class="proj spot reveal" id="livesub" data-proj data-kind="android ai" data-release-repo="R-Dilipkumar/LiveSub-Offline-Translator" style="--acc:#00f3ff">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">01</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">02</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan" aria-hidden="true"><img src="media/shots/livesub/05.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/livesub/04.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/livesub/03.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="livesub-more">LiveSub</button></h3>
             <ul class="proj-tags"><li>Android</li><li>On-device AI</li><li>Offline</li></ul>
@@ -945,7 +1020,7 @@
         <!-- Net One Tap -->
         <article class="proj spot reveal" id="net-one-tap" data-proj data-kind="android" data-release-repo="R-Dilipkumar/one-tap-network-reset" style="--acc:#00f3ff">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">02</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">03</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan" aria-hidden="true"><img src="media/shots/net-one-tap/05.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/net-one-tap/06.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/net-one-tap/02.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="net-one-tap-more">Net One Tap</button></h3>
             <ul class="proj-tags"><li>Android</li><li>Shizuku</li><li>Telephony</li></ul>
@@ -1019,7 +1094,7 @@
         <!-- App Control -->
         <article class="proj spot reveal" id="app-control" data-proj data-kind="android" data-release-repo="R-Dilipkumar/shizuku-app-control" style="--acc:#00f3ff">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">03</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">04</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan" aria-hidden="true"><img src="media/shots/app-control/03.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/app-control/06.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/app-control/01.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="app-control-more">App Control</button></h3>
             <ul class="proj-tags"><li>Android</li><li>Shizuku</li><li>No root</li></ul>
@@ -1089,7 +1164,7 @@
         <!-- Offline Reel Captions -->
         <article class="proj spot reveal" id="reel-captions" data-proj data-kind="android ai" data-release-repo="R-Dilipkumar/offline-reel-captions" style="--acc:#00f3ff">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">04</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">05</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan" aria-hidden="true"><img src="media/shots/reel-captions/02.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/reel-captions/04.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/reel-captions/08.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="reel-captions-more">Offline Reel Captions</button></h3>
             <ul class="proj-tags"><li>Android</li><li>Whisper</li><li>Offline</li></ul>
@@ -1168,7 +1243,7 @@
         <!-- Artisan NPR Studio -->
         <article class="proj spot reveal" id="artisan" data-proj data-kind="android" data-release-repo="R-Dilipkumar/photo-art-filters-android" style="--acc:#00f3ff">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">05</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">06</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan" aria-hidden="true"><img src="media/shots/artisan/12.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/artisan/10.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/artisan/13.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="artisan-more">Artisan NPR Studio</button></h3>
             <ul class="proj-tags"><li>Android</li><li>OpenGL ES</li><li>No AI</li></ul>
@@ -1270,7 +1345,7 @@
         <!-- Live Wallpaper Maker -->
         <article class="proj spot reveal" id="live-wallpaper" data-proj data-kind="android" data-release-repo="R-Dilipkumar/live-wallpaper-maker-android" style="--acc:#00f3ff">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">06</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">07</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan" aria-hidden="true"><img src="media/shots/live-wallpaper/06.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/live-wallpaper/12.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/live-wallpaper/05.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="live-wallpaper-more">Live Wallpaper Maker</button></h3>
             <ul class="proj-tags"><li>Android</li><li>OpenGL ES</li><li>MediaCodec</li></ul>
@@ -1364,7 +1439,7 @@
         <!-- ASIAN MOBA 5v5 Tournament -->
         <article class="proj spot reveal" id="asian-moba" data-proj data-kind="web ai" style="--acc:#ffaa00">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">07</span><span class="proj-status"><i></i><span>Live prototype</span></span></div>
+            <div class="proj-meta"><span class="proj-num">08</span><span class="proj-status"><i></i><span>Live prototype</span></span></div>
             <div class="proj-fan" aria-hidden="true"><img src="media/shots/asian-moba/06.webp" width="416" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/asian-moba/09.webp" width="416" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/asian-moba/07.webp" width="416" height="900" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="asian-moba-more">ASIAN MOBA 5v5 Tournament</button></h3>
             <ul class="proj-tags"><li>Web app</li><li>Firebase</li><li>Gemini</li></ul>
@@ -1446,7 +1521,7 @@
         <!-- Preflight Agent Skill -->
         <article class="proj spot reveal" id="preflight" data-proj data-kind="ai" data-release-repo="R-Dilipkumar/preflight-agent-skill" style="--acc:#ff007f">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">08</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">09</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/preflight/04.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/preflight/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="preflight-more">Preflight Agent Skill</button></h3>
             <ul class="proj-tags"><li>AI agents</li><li>Markdown</li><li>Open source</li></ul>
@@ -1516,7 +1591,7 @@
         <!-- Agent House Rules -->
         <article class="proj spot reveal" id="agent-house-rules" data-proj data-kind="ai" style="--acc:#ff007f">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">09</span><span class="proj-status"><i></i><span>Open source</span></span></div>
+            <div class="proj-meta"><span class="proj-num">10</span><span class="proj-status"><i></i><span>Open source</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/agent-house-rules/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/agent-house-rules/01.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="agent-house-rules-more">Agent House Rules</button></h3>
             <ul class="proj-tags"><li>AI agents</li><li>Markdown</li><li>Open source</li></ul>
@@ -1572,7 +1647,7 @@
         <!-- Code Unslop -->
         <article class="proj spot reveal" id="code-unslop" data-proj data-kind="ai" style="--acc:#ff007f">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">10</span><span class="proj-status"><i></i><span>Open source</span></span></div>
+            <div class="proj-meta"><span class="proj-num">11</span><span class="proj-status"><i></i><span>Open source</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/code-unslop/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/code-unslop/01.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="code-unslop-more">Code Unslop</button></h3>
             <ul class="proj-tags"><li>AI agents</li><li>Markdown</li><li>Open source</li></ul>
@@ -1628,7 +1703,7 @@
         <!-- Insta Search -->
         <article class="proj spot reveal" id="insta-search" data-proj data-kind="ai" data-release-repo="R-Dilipkumar/insta-search" style="--acc:#ff007f">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">11</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">12</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/insta-search/04.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/insta-search/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="insta-search-more">Insta Search</button></h3>
             <ul class="proj-tags"><li>MCP server</li><li>Claude skill</li><li>Python</li></ul>
@@ -1695,7 +1770,7 @@
         <!-- Mouse Config -->
         <article class="proj spot reveal" id="mouse-config" data-proj data-kind="windows" data-release-repo="R-Dilipkumar/universal-mouse-config" style="--acc:#ffaa00">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">12</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">13</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/mouse-config/04.webp" width="1164" height="752" alt="" loading="lazy" decoding="async"><img src="media/shots/mouse-config/01.webp" width="1164" height="752" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="mouse-config-more">Mouse Config</button></h3>
             <ul class="proj-tags"><li>Windows</li><li>C#</li><li>USB HID</li></ul>
@@ -1758,7 +1833,7 @@
         <!-- Job Form Autofill -->
         <article class="proj spot reveal" id="job-form-autofill" data-proj data-kind="web" data-release-repo="R-Dilipkumar/job-form-autofill" style="--acc:#ffaa00">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">13</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">14</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/job-form-autofill/03.webp" width="1164" height="728" alt="" loading="lazy" decoding="async"><img src="media/shots/job-form-autofill/01.webp" width="1164" height="728" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="job-form-autofill-more">Job Form Autofill</button></h3>
             <ul class="proj-tags"><li>Chrome extension</li><li>JavaScript</li><li>No AI</li></ul>
@@ -1817,19 +1892,6 @@
           </div>
         </article>
 
-      </div>
-
-      <div class="also" data-also>
-        <h3 class="also-title"><i aria-hidden="true"></i>Building now</h3>
-        <div class="also-grid">
-          <!-- Offline Voice Companion (grew from Local Mobile AI) -->
-          <article class="card spot reveal" data-kind="android ai" style="--acc:#ff007f">
-            <p class="card-kicker">Personal project · Jun 2026 – now</p>
-            <h3 class="card-title">Offline Voice Companion <span class="text-gray-300 font-normal">(Edge AI)</span></h3>
-            <p class="card-text">A private AI companion that runs only on my phone. It started in Termux with my Obsidian notes as its memory; now it's an Android app where Gemma 4 runs through llama.cpp and text chat starts answering in about a second. Next I'm giving it hands: from a spoken instruction it will open apps, tap, swipe and run scripts on the phone for me.</p>
-            <div class="flex flex-wrap gap-2 mt-5"><span class="tag tag-pink">On-device LLM</span><span class="tag">llama.cpp</span><span class="tag">Graph RAG</span><span class="tag">Phone control</span></div>
-          </article>
-        </div>
       </div>
 
       <div class="also" data-also>
@@ -2025,15 +2087,15 @@
         <article class="card spot reveal" style="--acc:#ff007f">
           <h3 class="skill-title">AI &amp; LLMs</h3>
           <ul class="chips"><li>LLM APIs (Python)</li><li>Structured prompts and outputs</li><li>Agent workflows (ICM)</li><li>Claude Code</li><li>Agent skills (SKILL.md)</li><li>Gemini vision on Vertex AI</li></ul>
-          <div class="more-panel" id="sk-ai-more" hidden><div class="more-clip"><ul class="chips pt-2"><li>MCP servers (Python)</li><li>Graph RAG over Markdown</li><li>llama.cpp (local LLMs)</li><li>Hugging Face</li><li>Generative AI</li></ul></div></div>
-          <button type="button" class="more-btn mt-4" aria-expanded="false" aria-controls="sk-ai-more"><span class="when-closed">+5 more</span><span class="when-open">Show less</span><svg class="more-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="more-panel" id="sk-ai-more" hidden><div class="more-clip"><ul class="chips pt-2"><li>MCP servers (Python)</li><li>Graph RAG over Markdown</li><li>llama.cpp (local LLMs)</li><li>Tool calling with local LLMs</li><li>Hugging Face</li><li>Generative AI</li></ul></div></div>
+          <button type="button" class="more-btn mt-4" aria-expanded="false" aria-controls="sk-ai-more"><span class="when-closed">+6 more</span><span class="when-open">Show less</span><svg class="more-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </article>
 
         <article class="card spot reveal" style="--acc:#00f3ff">
           <h3 class="skill-title">On-device AI &amp; Android</h3>
           <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Sherpa-ONNX</li><li>Whisper</li><li>ONNX Runtime</li><li>Google ML Kit</li></ul>
-          <div class="more-panel" id="sk-android-more" hidden><div class="more-clip"><ul class="chips pt-2"><li>Silero VAD</li><li>IndicTrans2</li><li>Coroutines</li><li>Room</li><li>DataStore</li><li>Media3</li><li>MediaCodec / MediaMuxer</li><li>OpenGL ES 3.0 / GLSL</li><li>Live wallpapers (WallpaperService)</li><li>Motion sensors</li><li>Foreground services</li><li>Overlays</li><li>Quick Settings tiles</li><li>Shizuku</li><li>app-ops and dumpsys</li><li>Hidden Android APIs</li></ul></div></div>
-          <button type="button" class="more-btn mt-4" aria-expanded="false" aria-controls="sk-android-more"><span class="when-closed">+16 more</span><span class="when-open">Show less</span><svg class="more-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="more-panel" id="sk-android-more" hidden><div class="more-clip"><ul class="chips pt-2"><li>Silero VAD</li><li>IndicTrans2</li><li>Coroutines</li><li>Room</li><li>DataStore</li><li>Media3</li><li>MediaCodec / MediaMuxer</li><li>OpenGL ES 3.0 / GLSL</li><li>Live wallpapers (WallpaperService)</li><li>Motion sensors</li><li>Foreground services</li><li>Overlays</li><li>Quick Settings tiles</li><li>Shizuku</li><li>app-ops and dumpsys</li><li>Hidden Android APIs</li><li>JNI / NDK (C++)</li><li>Accessibility services</li></ul></div></div>
+          <button type="button" class="more-btn mt-4" aria-expanded="false" aria-controls="sk-android-more"><span class="when-closed">+18 more</span><span class="when-open">Show less</span><svg class="more-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </article>
 
         <article class="card spot reveal" style="--acc:#ffaa00">

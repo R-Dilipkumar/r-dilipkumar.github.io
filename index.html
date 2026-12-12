@@ -4,17 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dilipkumar Ravichandran | AI & Software Developer</title>
-  <meta name="description" content="AI & Software Developer portfolio: LLM and agent workflows, enterprise automation, and apps for phone and web, on a mechatronics foundation.">
+  <meta name="description" content="Junior software and AI developer. I build Android apps and AI agents, most of them running offline on the phone. Open to work: Bengaluru, Hyderabad or remote.">
   <meta property="og:title" content="Dilipkumar Ravichandran | AI & Software Developer">
-  <meta property="og:description" content="AI & Software Developer portfolio: LLM and agent workflows, enterprise automation, and apps for phone and web, on a mechatronics foundation.">
+  <meta property="og:description" content="Junior software and AI developer. I build Android apps and AI agents, most of them running offline on the phone. Open to work: Bengaluru, Hyderabad or remote.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://r-dilipkumar.github.io/">
-  <meta property="og:image" content="https://r-dilipkumar.github.io/preview.png">
+  <meta property="og:image" content="https://r-dilipkumar.github.io/media/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Dilipkumar Ravichandran, AI & Software Developer: LLM and agent workflows, enterprise automation, apps for phone and web">
+  <meta property="og:image:alt" content="Dilipkumar Ravichandran, AI and Software Developer, with Rodeai, an offline AI agent for Android that builds its own tools">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://r-dilipkumar.github.io/preview.png">
+  <meta name="twitter:title" content="Dilipkumar Ravichandran | AI & Software Developer">
+  <meta name="twitter:description" content="Junior software and AI developer. I build Android apps and AI agents, most of them running offline on the phone. Open to work: Bengaluru, Hyderabad or remote.">
+  <meta name="twitter:image" content="https://r-dilipkumar.github.io/media/og-card.png">
+  <meta name="twitter:image:alt" content="Dilipkumar Ravichandran, AI and Software Developer, with Rodeai, an offline AI agent for Android that builds its own tools">
   
   <!-- Fonts: Anton for the massive impact header, Space Mono for tech details, Outfit for body -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,13 +122,49 @@
       will-change: transform;
     }
 
-    /* --- Dynamic Typing Cursor --- */
-    .typing-cursor::after {
-      content: '|';
-      animation: blink 1s step-start infinite;
-      color: #00f3ff;
+    :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid #00f3ff; outline-offset: 3px; }
+    .hire { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; padding: 0.6rem 0.6rem 0.6rem 1.1rem; max-width: 100%; width: fit-content; border-radius: 22px; border: 1px solid rgba(0, 243, 255, 0.45); background: rgba(3, 3, 5, 0.72); }
+    .hire-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.85rem; font-family: 'Space Mono', monospace; font-size: 0.78rem; letter-spacing: 0.04em; color: #e5e7eb; }
+    .hire-line b { color: #00f3ff; text-transform: uppercase; letter-spacing: 0.14em; }
+    .hire-line > span:not(.hire-dot)::before { content: '·'; margin-right: 0.85rem; color: #6b7280; }
+    .hire-line > span:nth-of-type(2)::before { content: none; }
+    .hire-dot { width: 8px; height: 8px; border-radius: 50%; background: #00f3ff; box-shadow: 0 0 10px #00f3ff; flex-shrink: 0; }
+    .hire-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .hire-btn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgba(0, 243, 255, 0.6); color: #00f3ff; font-family: 'Space Mono', monospace; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: background-color 0.25s, color 0.25s; }
+    .hire-btn:hover, .hire-btn:focus-visible { background: rgba(0, 243, 255, 0.14); outline: 2px solid #00f3ff; outline-offset: 2px; }
+    .hire-btn-solid { background: #00f3ff; color: #030305; }
+    .hire-btn-solid:hover, .hire-btn-solid:focus-visible { background: #fff; color: #030305; }
+    @media (max-width: 639px) {
+      .hire { padding: 0.85rem; border-radius: 18px; }
+      .hire-line > span:not(.hire-dot)::before { content: none; }
+      .hire-line > span:not(.hire-dot) { flex-basis: 100%; }
     }
-    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-role { font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #fff; font-size: clamp(1.05rem, 2.4vw, 1.75rem); margin-bottom: 1.1rem; }
+    .hero-intro { max-width: 46rem; font-size: clamp(1.02rem, 1.6vw, 1.25rem); line-height: 1.6; color: #e5e7eb; text-shadow: 0 1px 2px #030305, 0 0 14px rgba(3, 3, 5, 0.9); }
+    .hero-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem; margin-top: 1rem; max-width: 46rem; color: #d1d5db; font-size: 0.95rem; }
+    .hero-now-tag { padding: 0.1rem 0.55rem; border-radius: 999px; background: rgba(255, 0, 127, 0.16); color: #ff5fa8; font-family: 'Space Mono', monospace; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+    .hero-now time { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: #9ca3af; }
+
+    .hero-demo { margin: 2.5rem auto 0; width: min(15rem, 62vw); }
+    .hero-demo-phone { position: relative; aspect-ratio: 9 / 19.5; border-radius: 26px; padding: 7px; background: #0b0b10; border: 1px solid rgba(0, 243, 255, 0.35); box-shadow: 0 0 40px rgba(0, 243, 255, 0.12), 0 24px 60px rgba(0, 0, 0, 0.6); }
+    .hero-demo-video { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); object-fit: cover; border-radius: 20px; background: transparent; }
+    .hero-demo-fan { position: absolute; inset: 7px; overflow: hidden; border-radius: 20px; }
+    .hero-demo-fan img { position: absolute; left: 50%; bottom: 8%; width: 58%; margin-left: -29%; border-radius: 10px; border: 1px solid rgba(0, 243, 255, 0.55); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6); transform-origin: 50% 100%; }
+    .hero-demo-fan img:nth-child(1) { transform: translateX(-42%) rotate(-12deg) scale(0.9); }
+    .hero-demo-fan img:nth-child(2) { transform: translateX(42%) rotate(12deg) scale(0.9); }
+    .hero-demo-fan img:nth-child(3) { z-index: 1; }
+    .hero-demo:not(.is-broken) .hero-demo-fan { visibility: hidden; }
+    .hero-demo-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; display: grid; place-items: center; color: #030305; background: #00f3ff; box-shadow: 0 0 30px rgba(0, 243, 255, 0.5); z-index: 2; }
+    .hero-demo-play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .hero-demo figcaption { margin-top: 0.85rem; text-align: center; font-size: 0.85rem; line-height: 1.5; color: #d1d5db; text-shadow: 0 1px 2px #030305; }
+    .hero-demo figcaption a { color: #00f3ff; white-space: nowrap; }
+    .hero-demo figcaption a:hover, .hero-demo figcaption a:focus-visible { text-decoration: underline; outline: none; }
+    @media (min-width: 1280px) {
+      #about { position: relative; }
+      .hero-demo { position: absolute; right: 2rem; top: 7rem; margin: 0; width: min(clamp(14rem, 19vw, 18.5rem), calc((100vh - 12rem) * 0.42)); }
+      #about .hire { max-width: calc(100% - clamp(14rem, 19vw, 18.5rem) - 4rem); }
+    }
 
     /* Text that sits straight on the bright background gets a soft dark halo so it stays readable */
     #about p {
@@ -388,7 +427,6 @@
       html { scroll-behavior: auto; }
       .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; }
       .animate-ping, .animate-pulse { animation: none; }
-      .typing-cursor::after { animation: none; }
       .btn-cyber, .btn-cyber:hover, .vthumb-orb, .vthumb:hover .vthumb-orb { transition: none; transform: none; }
       [class*="hover:scale-105"]:hover, [class*="group-hover:scale-105"] { transform: none !important; }
     }
@@ -545,9 +583,12 @@
     .proj-fan { grid-area: fan; position: relative; align-self: center; width: 5.4rem; height: 6.6rem; }
     .proj-fan img {
       position: absolute; left: 50%; bottom: 0; width: 2.95rem; height: auto; margin-left: -1.475rem; border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.18); background: #0a0a0f; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-      transform-origin: 50% 100%; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
+      border: 1px solid rgba(255, 255, 255, 0.3); background: #0a0a0f; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      transform-origin: 50% 100%; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s, border-color 0.4s;
     }
+    .proj.is-current .proj-fan img, .proj.is-open .proj-fan img { border-color: color-mix(in srgb, var(--acc) 70%, transparent); }
+    @media (hover: hover) { .proj-head:hover .proj-fan img { border-color: color-mix(in srgb, var(--acc) 70%, transparent); } }
+    .proj-fan.is-dark img:not(:last-child) { filter: brightness(1.6) contrast(1.05); }
     .proj-fan img:nth-child(1) { transform: translateX(-36%) rotate(-11deg) scale(0.9); }
     .proj-fan img:nth-child(2) { transform: translateX(36%) rotate(11deg) scale(0.9); }
     .proj-fan img:nth-child(3) { z-index: 1; transform: none; }
@@ -634,6 +675,15 @@
     .proj-release { margin: 0.75rem 0 0; font-family: 'Space Mono', monospace; font-size: 0.7rem; color: #9ca3af; }
 
     .also { margin-top: 2.5rem; }
+    #projects.is-collapsed .proj-extra, #projects.is-collapsed [data-also] { display: none; }
+    .more-projects-bar { display: flex; justify-content: center; margin-top: 1.75rem; }
+    .more-projects { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0 1.4rem; border-radius: 999px; border: 1px solid rgba(255, 170, 0, 0.55); background: rgba(3, 3, 5, 0.75); color: #ffaa00; font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: background-color 0.25s; }
+    .more-projects:hover, .more-projects:focus-visible { background: rgba(255, 170, 0, 0.12); outline: 2px solid #ffaa00; outline-offset: 2px; }
+    .more-projects-count { color: #e5e7eb; font-weight: 400; letter-spacing: 0.04em; text-transform: none; margin-left: 0.35rem; }
+    .more-projects .when-open, .more-projects[aria-expanded="true"] .when-closed { display: none; }
+    .more-projects[aria-expanded="true"] .when-open { display: inline; }
+    .more-projects .more-ico { transition: transform 0.3s; }
+    .more-projects[aria-expanded="true"] .more-ico { transform: rotate(45deg); }
     .also-title { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #f3f4f6; text-shadow: 0 1px 2px #030305, 0 0 10px rgba(3, 3, 5, 0.95), 0 0 22px rgba(3, 3, 5, 0.85); }
     .also-title i { position: relative; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: #ff007f; }
     .also-title i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #ff007f; animation: dot-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
@@ -730,6 +780,8 @@
       .rail.is-dragging .rail-thumb { width: 10px; margin-left: -5px; }
     }
     @media print { .rail { display: none; } }
+    @media (max-width: 767px) { .rail { display: none !important; } }
+    @media (min-width: 768px) { html.has-rail #content-layer { padding-right: 52px; } }
 
     @media (prefers-reduced-motion: reduce) {
       .js .reveal { opacity: 1; transform: none; }
@@ -774,6 +826,7 @@
       <!-- Mobile Collapsible Menu -->
       <div id="mobile-menu" class="hidden lg:hidden px-6 pt-1 pb-3 flex flex-col font-mono text-xs tracking-widest uppercase bg-[#030305]/95 border-t border-white/5 mt-3">
         <a href="#projects" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-neonCyan py-3.5">Projects</a>
+        <a href="#writing" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-neonCyan py-3.5">Writing</a>
         <a href="#research" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-neonCyan py-3.5">Research</a>
         <a href="#experience" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-neonCyan py-3.5">Experience</a>
         <a href="#academics" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-neonCyan py-3.5">Academics</a>
@@ -797,32 +850,30 @@
     <!-- HERO SECTION -->
     <section id="about" data-rail-label="Intro" data-rail-color="#00f3ff" class="min-h-[88vh] flex flex-col justify-center px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto pt-28 pb-12 relative min-w-0 w-full">
       <div class="max-w-5xl min-w-0 w-full">
-        <!-- Availability -->
-        <a href="#contact" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-neonCyan/40 bg-[#030305]/60 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-neonCyan hover:bg-neonCyan/10 transition-colors">
-          <span class="w-2 h-2 rounded-full bg-neonCyan animate-pulse flex-shrink-0"></span>
-          Open to roles · Building new projects
-        </a>
+        <div class="hire">
+          <p class="hire-line"><span class="hire-dot" aria-hidden="true"></span><b>Open to work</b><span>Junior software / AI roles</span><span>Bengaluru, Hyderabad or remote</span><span>Can join immediately</span></p>
+          <div class="hire-actions">
+            <a href="media/Dilipkumar_Ravichandran_Resume.pdf" class="hire-btn hire-btn-solid" download>Resume (PDF) <span aria-hidden="true">↓</span></a>
+            <a href="mailto:rdilipkumar2203@gmail.com?subject=Hi%20Dilipkumar" class="hire-btn">Email</a>
+          </div>
+        </div>
 
-        <!-- The requested Typography -->
-        <h1 class="relative flex flex-col mt-6 mb-6 min-w-0" data-follow-title>
+        <h1 class="relative flex flex-col mt-6 mb-5 min-w-0" data-follow-title>
           <span class="sr-only">Dilipkumar Ravichandran</span>
           <span class="master-title-solid" data-follow-line aria-hidden="true">DILIPKUMAR</span>
           <span class="master-title-outline mt-[0.12em]" data-follow-line aria-hidden="true">RAVICHANDRAN</span>
         </h1>
 
-        <!-- Dynamic Role Typing -->
-        <p class="sr-only">AI & Software Developer</p>
-        <div class="font-mono text-lg sm:text-xl md:text-3xl text-gray-300 tracking-wide mb-7 min-h-10" aria-hidden="true">
-          <span class="text-neonCyan mr-2">></span> <span id="dynamic-text" class="typing-cursor text-white font-bold"></span>
-        </div>
+        <p class="hero-role"><span class="text-neonCyan mr-3" aria-hidden="true">&gt;</span>AI &amp; Software Developer</p>
 
-        <p class="max-w-2xl text-base sm:text-lg md:text-xl text-gray-200 font-normal leading-relaxed">
-          <span class="text-white font-semibold">I build what I need, and I read up before I write code.</span> Mobile data kept getting stuck, so I worked out how Android controls the radio, wrote it up, then built a one-tap fix. I wanted subtitles for films in any language, so I compared speech models and kept everything offline on the phone. I work with LLMs every day, from API calls with structured prompts to file-based agent workflows. At Zenardy I spent ten months in clients' NetSuite code, including a ten-year-old change-order flow nobody wanted to touch. My degree is in mechatronics; the software I taught myself.
-        </p>
+        <p class="hero-intro"><span class="text-white font-semibold">I build Android apps and AI agents, most of them running offline on the phone.</span><br>Before that, ten months as a NetSuite developer at Zenardy.</p>
+
+        <!-- Edit by hand: the date and the one line after it. -->
+        <p class="hero-now" id="now"><span class="hero-now-tag">Now</span><time datetime="2026-12-13">13 Dec 2026</time><span class="hero-now-text">[Fill in: what you're working on this week]</span></p>
 
         <a href="#projects" class="hero-shipped">
           <span class="hero-shipped-tag"><i></i>Released</span>
-          <span>Twelve projects you can download or open today: seven Android apps, a Windows mouse tool, a Chrome extension for job forms, two tools for Claude and a tournament web app.</span>
+          <span>Fourteen projects you can download or open today: seven Android apps, four tools for AI coding agents, a Windows mouse tool, a Chrome extension for job forms and a tournament web app.</span>
           <span class="hero-shipped-go">See them <span aria-hidden="true">↓</span></span>
         </a>
 
@@ -830,9 +881,6 @@
           <button type="button" data-contact-open aria-haspopup="dialog" class="btn-cyber">
             <span>Get in touch</span>
           </button>
-          <a href="media/Dilipkumar_Ravichandran_Resume.pdf" download class="inline-flex items-center gap-2 min-h-[52px] font-mono text-xs sm:text-sm uppercase tracking-widest font-bold text-neonCyan border border-neonCyan/60 bg-[#030305]/50 hover:bg-neonCyan hover:text-void px-5 sm:px-6 rounded-full transition-all hover:shadow-[0_0_25px_rgba(0,243,255,0.5)]">
-            Download resume ↓
-          </a>
         </div>
         <div class="flex flex-wrap items-center gap-x-5 sm:gap-x-8 mt-3 font-mono text-xs sm:text-sm uppercase tracking-wider sm:tracking-widest">
           <button type="button" data-contact-open aria-haspopup="dialog" class="text-gray-300 hover:text-neonCyan transition-colors py-3">
@@ -847,10 +895,19 @@
         </div>
         <p class="sec-note">Komarapalayam, Tamil Nadu, India</p>
       </div>
+
+      <figure class="hero-demo" data-hero-demo>
+        <div class="hero-demo-phone">
+          <div class="hero-demo-fan" aria-hidden="true"><img src="media/shots/rodeai/03.webp" width="405" height="900" alt="" decoding="async"><img src="media/shots/rodeai/02.webp" width="405" height="900" alt="" decoding="async"><img src="media/shots/rodeai/01.webp" width="405" height="900" alt="" decoding="async"></div>
+          <video class="hero-demo-video" muted loop playsinline preload="none" poster="media/rodeai-demo-poster.webp" data-src="media/rodeai-demo.mp4" aria-label="Screen recording on my phone: Rodeai is asked for a timer tool, finds the Clock app, reads what it accepts, sets the timer and saves a new tool"></video>
+          <button type="button" class="hero-demo-play" data-demo-play hidden aria-label="Play the Rodeai demo"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        </div>
+        <figcaption>Rodeai on my phone, making itself a new tool (sped up). <a href="rodeai.html">How it works <span aria-hidden="true">→</span></a></figcaption>
+      </figure>
     </section>
 
     <!-- PROJECTS SECTION -->
-    <section id="projects" data-rail-label="Projects" data-rail-color="#ffaa00" class="py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto min-w-0 w-full">
+    <section id="projects" data-rail-label="Projects" data-rail-color="#ffaa00" class="is-collapsed py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto min-w-0 w-full">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-8 reveal min-w-0">
         <h2 class="font-anton text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white uppercase tracking-wide leading-none break-words">Selected <br><span class="text-transparent" style="-webkit-text-stroke: 1px #ffaa00;">Projects.</span></h2>
         <p class="sec-note md:text-right">Most of these started as something I needed. Open one to see it working and how it's built.</p>
@@ -866,15 +923,14 @@
       </div>
 
       <div class="proj-list" data-proj-list>
-
         <!-- Rodeai (Offline Android Harness) -->
         <article class="proj spot reveal" id="rodeai" data-proj data-kind="android ai" data-release-repo="R-Dilipkumar/offline-android-harness" style="--acc:#00f3ff">
           <div class="proj-head">
             <div class="proj-meta"><span class="proj-num">01</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
-            <div class="proj-fan" aria-hidden="true"><img src="media/shots/rodeai/01.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/rodeai/02.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/rodeai/07.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
+            <div class="proj-fan is-dark" aria-hidden="true"><img src="media/shots/rodeai/01.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/rodeai/02.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/rodeai/07.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="rodeai-more">Rodeai</button></h3>
-            <ul class="proj-tags"><li>Android</li><li>Local LLM</li><li>Offline</li></ul>
-            <p class="proj-line">A private AI assistant that runs on the phone and uses it for me: it opens apps, changes settings and writes messages. I wanted one that never sends my phone to a server.</p>
+            <ul class="proj-tags"><li>Android</li><li>Local LLM</li><li>AI agent</li></ul>
+            <p class="proj-line">Teach your phone new tricks. An AI agent that runs offline on the phone and builds its own tools: ask for something it can't do yet, and it works out the steps, then saves them for next time.</p>
             <span class="proj-open" aria-hidden="true"><span class="when-closed">See 7 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
           </div>
           <div class="more-panel proj-panel" id="rodeai-more" role="region" aria-label="Rodeai details" hidden>
@@ -924,13 +980,14 @@
                   <h4 class="proj-sub">How it works</h4>
                   <ul class="proj-points">
                     <li><b>A model on the phone.</b> Gemma 4 E4B, a 4-bit GGUF file, runs through llama.cpp, called from Kotlin over JNI. A one-step request takes about 5 to 15 seconds.</li>
-                    <li><b>Tools it builds itself.</b> It starts with ten built-in tools. Ask for something new, like “call mom”, and it works out how from those and saves it as a tool for next time.</li>
+                    <li><b>Tools it builds itself.</b> It starts with ten built-in tools. Ask for something new, like "text dad that I'm on my way", and it works out the steps from those, then saves them as a tool for next time.</li>
                     <li><b>You stay in charge.</b> It asks before sending, calling, deleting or tapping in other apps. Every step shows under the reply, and the Log keeps everything.</li>
                     <li><b>Memory as plain files.</b> A memory note and saved chats are Markdown files on the phone, searched with SQLite full-text search, so it can recall earlier chats.</li>
                   </ul>
                   <p class="proj-built"><span>Built with</span>Gemma 4 · llama.cpp (JNI) · Kotlin · Jetpack Compose · Accessibility service · Shizuku · SQLite FTS5</p>
                   <ul class="proj-facts"><li>Runs fully offline</li><li>Android 12+</li><li>Open source · MIT</li></ul>
                   <div class="proj-actions">
+                    <a class="btn-ghost" href="rodeai.html">Case study</a>
                     <a class="btn-ghost" href="https://github.com/R-Dilipkumar/offline-android-harness" target="_blank" rel="noopener">GitHub ↗</a>
                     <a class="btn-solid" data-release-download href="https://github.com/R-Dilipkumar/offline-android-harness/releases/latest">Download APK <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
                     <button type="button" class="proj-close">Close</button>
@@ -1017,10 +1074,77 @@
           </div>
         </article>
 
+        <!-- Insta Search -->
+        <article class="proj spot reveal" id="insta-search" data-proj data-kind="ai" data-release-repo="R-Dilipkumar/insta-search" style="--acc:#ff007f">
+          <div class="proj-head">
+            <div class="proj-meta"><span class="proj-num">03</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/insta-search/04.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/insta-search/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
+            <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="insta-search-more">Insta Search</button></h3>
+            <ul class="proj-tags"><li>MCP server</li><li>Claude skill</li><li>Python</li></ul>
+            <p class="proj-line">Plenty of good ideas live in Instagram reels, so I built a way for Claude to read them: the caption, what's said and only the frames that matter, then checked notes I can build from. The turning letters of my name at the top of this page came from one of those notes.</p>
+            <span class="proj-open" aria-hidden="true"><span class="when-closed">See 5 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+          </div>
+          <div class="more-panel proj-panel" id="insta-search-more" role="region" aria-label="Insta Search details" hidden>
+            <div class="more-clip">
+              <div class="proj-body">
+                <div class="gal" data-gallery style="--acc:#ff007f" role="region" aria-roledescription="carousel" aria-label="Insta Search's real files and output">
+                  <div class="gal-track" tabindex="0">
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: The project folder"><img src="media/shots/insta-search/01.webp" width="1280" height="800" alt="The project folder" loading="lazy" decoding="async"></button>
+                      <figcaption><b>1</b><strong class="text-white font-semibold">A small Python program and a skill.</strong> The engine fetches a reel, turns the speech into text and cuts frames; the skill tells Claude how to use it.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: read_reel and get_frames in server.py"><img src="media/shots/insta-search/02.webp" width="1280" height="800" alt="read_reel and get_frames in server.py" loading="lazy" decoding="async"></button>
+                      <figcaption><b>2</b><strong class="text-white font-semibold">Two MCP tools.</strong> <code>read_reel</code> gives Claude the caption and timed speech; <code>get_frames</code> gives it a strip of frames from any stretch of seconds.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: When the skill pulls frames"><img src="media/shots/insta-search/03.webp" width="1280" height="800" alt="When the skill pulls frames" loading="lazy" decoding="async"></button>
+                      <figcaption><b>3</b><strong class="text-white font-semibold">Frames only where needed.</strong> Caption and speech come first. Frames are pulled only for visual moments, timed from the speech.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Summary of the research it wrote for this site"><img src="media/shots/insta-search/04.webp" width="1280" height="800" alt="Summary of the research it wrote for this site" loading="lazy" decoding="async"></button>
+                      <figcaption><b>4</b><strong class="text-white font-semibold">A research file to build from.</strong> The summary it wrote for this portfolio: what the reel showed, what fits, and what to skip.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: One finding with its build prompt"><img src="media/shots/insta-search/05.webp" width="1280" height="800" alt="One finding with its build prompt" loading="lazy" decoding="async"></button>
+                      <figcaption><b>5</b><strong class="text-white font-semibold">Each finding ends in a build prompt.</strong> How the effect behaves, how to build it, effort, fit, and a prompt an AI can build from.</figcaption>
+                    </figure>
+                  </div>
+                  <div class="gal-ctrl">
+                    <button type="button" class="gal-btn gal-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <div class="gal-dots"></div>
+                    <button type="button" class="gal-btn gal-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="gal-icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="gal-icon-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
+                    <button type="button" class="gal-btn gal-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                  </div>
+                  <p class="gal-hint">The tool's real files and the notes it wrote for this site · tap a picture to enlarge</p>
+                </div>
+                <div class="proj-text">
+                  <p class="proj-lead">It runs on my PC as a local MCP server, the standard way Claude apps call local tools, with a Claude skill that holds the routine. Reels are read logged out, and the speech is turned into text on the PC, not sent anywhere.</p>
+                  <h4 class="proj-sub">How it works</h4>
+                  <ul class="proj-points">
+                    <li><b>Read.</b> It fetches a public reel with yt-dlp and makes a timed transcript with faster-whisper, so Claude gets the caption and every word with its second.</li>
+                    <li><b>Look only where needed.</b> An overview shows every scene change; Claude then asks for a strip of up to 16 labelled frames from the seconds the speech points at, instead of every frame.</li>
+                    <li><b>Check and write.</b> Claims are checked on the web and marked confirmed, corrected or not found, then written to <code>instagram-research.md</code> with a build prompt for each idea.</li>
+                  </ul>
+                  <p class="proj-built"><span>Built with</span>Python · MCP · yt-dlp · faster-whisper · ffmpeg · Claude Code</p>
+                  <ul class="proj-facts"><li>v0.1.0</li><li>Runs on your PC</li><li>Open source · MIT</li></ul>
+                  <div class="proj-actions">
+                    <a class="btn-ghost" href="https://github.com/R-Dilipkumar/insta-search" target="_blank" rel="noopener">GitHub ↗</a>
+                    <a class="btn-ghost" href="https://r-dilipkumar.github.io/insta-search/research.html" target="_blank" rel="noopener">Research page ↗</a>
+                    <a class="btn-solid" href="https://github.com/R-Dilipkumar/insta-search/releases/latest" target="_blank" rel="noopener">Get v0.1.0 <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
+                    <button type="button" class="proj-close">Close</button>
+                  </div>
+                  <p class="proj-release">Latest release on GitHub</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <!-- Net One Tap -->
         <article class="proj spot reveal" id="net-one-tap" data-proj data-kind="android" data-release-repo="R-Dilipkumar/one-tap-network-reset" style="--acc:#00f3ff">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">03</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">04</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan" aria-hidden="true"><img src="media/shots/net-one-tap/05.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/net-one-tap/06.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/net-one-tap/02.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="net-one-tap-more">Net One Tap</button></h3>
             <ul class="proj-tags"><li>Android</li><li>Shizuku</li><li>Telephony</li></ul>
@@ -1091,122 +1215,36 @@
           </div>
         </article>
 
-        <!-- App Control -->
-        <article class="proj spot reveal" id="app-control" data-proj data-kind="android" data-release-repo="R-Dilipkumar/shizuku-app-control" style="--acc:#00f3ff">
-          <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">04</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
-            <div class="proj-fan" aria-hidden="true"><img src="media/shots/app-control/03.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/app-control/06.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/app-control/01.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
-            <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="app-control-more">App Control</button></h3>
-            <ul class="proj-tags"><li>Android</li><li>Shizuku</li><li>No root</li></ul>
-            <p class="proj-line">My phone felt laggy, so I built this the same day. It shows which app is using the RAM, closes the paused ones, and keeps apps like Instagram from restarting themselves.</p>
-            <span class="proj-open" aria-hidden="true"><span class="when-closed">See 6 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
-          </div>
-          <div class="more-panel proj-panel" id="app-control-more" role="region" aria-label="App Control details" hidden>
-            <div class="more-clip">
-              <div class="proj-body">
-                <div class="gal" data-gallery style="--acc:#00f3ff" role="region" aria-roledescription="carousel" aria-label="Real screenshots from a POCO X7 Pro with Shizuku">
-                  <div class="gal-track" tabindex="0">
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: RAM in use bar split by app, with a label on the touched part: Android System, 644 MB"><img src="media/shots/app-control/01.webp" width="405" height="900" alt="RAM in use bar split by app, with a label on the touched part: Android System, 644 MB" loading="lazy" decoding="async"></button>
-                      <figcaption><b>1</b><strong class="text-white font-semibold">Which app holds which part.</strong> Touch the RAM bar and slide along it: a label names the app in each part and how much real RAM it holds.</figcaption>
-                    </figure>
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: RAM in use 6.3 of 11 GB, Plenty free, and a button to close 21 paused apps"><img src="media/shots/app-control/02.webp" width="405" height="900" alt="RAM in use 6.3 of 11 GB, Plenty free, and a button to close 21 paused apps" loading="lazy" decoding="async"></button>
-                      <figcaption><b>2</b><strong class="text-white font-semibold">Is RAM the problem?</strong> RAM in use with a plain verdict, and one button that closes the paused apps Android keeps in memory.</figcaption>
-                    </figure>
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: List of apps sorted by RAM with their state and lock icons"><img src="media/shots/app-control/03.webp" width="405" height="900" alt="List of apps sorted by RAM with their state and lock icons" loading="lazy" decoding="async"></button>
-                      <figcaption><b>3</b><strong class="text-white font-semibold">Every app by real RAM.</strong> Running, paused or system, sorted biggest first. Apps Android needs are locked, and so are your keyboard, SMS and phone apps.</figcaption>
-                    </figure>
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: YouTube details: 203 MB, paused in memory, its parts, Stop and Open app settings"><img src="media/shots/app-control/04.webp" width="405" height="900" alt="YouTube details: 203 MB, paused in memory, its parts, Stop and Open app settings" loading="lazy" decoding="async"></button>
-                      <figcaption><b>4</b><strong class="text-white font-semibold">Look inside an app.</strong> Each part (process) of an app and the services running in it, with Stop or its settings page.</figcaption>
-                    </figure>
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Stop YouTube sheet with the Keep closed until I open it option"><img src="media/shots/app-control/05.webp" width="405" height="900" alt="Stop YouTube sheet with the Keep closed until I open it option" loading="lazy" decoding="async"></button>
-                      <figcaption><b>5</b><strong class="text-white font-semibold">Keep it closed.</strong> Stop an app, and tick “Keep closed until I open it” for apps like Instagram that restart themselves within a second.</figcaption>
-                    </figure>
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Game mode on, with the Quick Settings tile buttons and the hold-back list"><img src="media/shots/app-control/06.webp" width="405" height="900" alt="Game mode on, with the Quick Settings tile buttons and the hold-back list" loading="lazy" decoding="async"></button>
-                      <figcaption><b>6</b><strong class="text-white font-semibold">Game mode.</strong> Pick your games: while one is on screen, paused apps close and the apps you pick are held back. Quick Settings tiles for both.</figcaption>
-                    </figure>
-                  </div>
-                  <div class="gal-ctrl">
-                    <button type="button" class="gal-btn gal-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                    <div class="gal-dots"></div>
-                    <button type="button" class="gal-btn gal-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="gal-icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="gal-icon-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
-                    <button type="button" class="gal-btn gal-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                  </div>
-                  <p class="gal-hint">Real screenshots from a POCO X7 Pro (Android 16) with Shizuku · tap a picture to enlarge</p>
-                </div>
-                <div class="proj-text">
-                  <p class="proj-lead">Android hides other apps' memory from normal apps, so App Control runs Android's own tools through Shizuku, with no root. Game mode frees RAM while a game you pick is on screen, and every setting goes back when you leave it.</p>
-                  <h4 class="proj-sub">How it works</h4>
-                  <ul class="proj-points">
-                    <li><b>Honest numbers.</b> Android's per-app figure counts memory that sits in swap. On my phone, with 4.7 GB of swap, the apps added up to more than its RAM, so App Control subtracts each app's swap.</li>
-                    <li><b>Closing apps, and keeping them closed.</b> <code>am force-stop</code> and <code>am kill</code> close apps, and the background-restriction app-op keeps one from restarting itself. Every change is saved first, so a crash or reboot can't leave an app restricted.</li>
-                    <li><b>Tested on real output.</b> 35 unit tests run on output saved from the phone, which caught HyperOS format quirks.</li>
-                  </ul>
-                  <p class="proj-built"><span>Built with</span>Kotlin · Jetpack Compose · Shizuku · dumpsys and app-ops</p>
-                  <ul class="proj-facts"><li>Game mode</li><li>Quick Settings tiles</li><li>MIT</li></ul>
-                  <div class="proj-actions">
-                    <a class="btn-ghost" href="https://github.com/R-Dilipkumar/shizuku-app-control" target="_blank" rel="noopener">GitHub ↗</a>
-                    <a class="btn-solid" data-release-download href="https://github.com/R-Dilipkumar/shizuku-app-control/releases/latest">Download APK <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
-                    <button type="button" class="proj-close">Close</button>
-                  </div>
-                  <p class="proj-release" data-release-info>Latest release on GitHub</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Offline Reel Captions -->
-        <article class="proj spot reveal" id="reel-captions" data-proj data-kind="android ai" data-release-repo="R-Dilipkumar/offline-reel-captions" style="--acc:#00f3ff">
+        <!-- Job Form Autofill -->
+        <article class="proj spot reveal" id="job-form-autofill" data-proj data-kind="web" data-release-repo="R-Dilipkumar/job-form-autofill" style="--acc:#ffaa00">
           <div class="proj-head">
             <div class="proj-meta"><span class="proj-num">05</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
-            <div class="proj-fan" aria-hidden="true"><img src="media/shots/reel-captions/02.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/reel-captions/04.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/reel-captions/08.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
-            <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="reel-captions-more">Offline Reel Captions</button></h3>
-            <ul class="proj-tags"><li>Android</li><li>Whisper</li><li>Offline</li></ul>
-            <p class="proj-line">It writes captions for Tamil, Tanglish and other Indian-language reels on the phone, in the script or the English letters your audience reads. I built it for South Indian creators.</p>
-            <span class="proj-open" aria-hidden="true"><span class="when-closed">See 8 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+            <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/job-form-autofill/03.webp" width="1164" height="728" alt="" loading="lazy" decoding="async"><img src="media/shots/job-form-autofill/01.webp" width="1164" height="728" alt="" loading="lazy" decoding="async"></div>
+            <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="job-form-autofill-more">Job Form Autofill</button></h3>
+            <ul class="proj-tags"><li>Chrome extension</li><li>JavaScript</li><li>No AI</li></ul>
+            <p class="proj-line">Filling job forms with an AI browser agent used up my daily credits. So I wrote a Chrome extension that does it with no AI: answer once, and the next forms fill themselves.</p>
+            <span class="proj-open" aria-hidden="true"><span class="when-closed">See 4 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
           </div>
-          <div class="more-panel proj-panel" id="reel-captions-more" role="region" aria-label="Offline Reel Captions details" hidden>
+          <div class="more-panel proj-panel" id="job-form-autofill-more" role="region" aria-label="Job Form Autofill details" hidden>
             <div class="more-clip">
               <div class="proj-body">
-                <div class="gal" data-gallery style="--acc:#00f3ff" role="region" aria-roledescription="carousel" aria-label="A Tamil clip run through the app on the Android emulator">
+                <div class="gal" data-gallery style="--acc:#00f3ff" role="region" aria-roledescription="carousel" aria-label="The Chrome extension, shown with test data">
                   <div class="gal-track" tabindex="0">
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Setup: spoken language and caption type"><img src="media/shots/reel-captions/01.webp" width="405" height="900" alt="Setup: spoken language and caption type" loading="lazy" decoding="async"></button>
-                      <figcaption><b>1</b><strong class="text-white font-semibold">Choose the captions.</strong> Tamil speech, shown as it sounds in English letters, with the Tamil script as a second line.</figcaption>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: A job form filled by the extension"><img src="media/shots/job-form-autofill/01.webp" width="1164" height="728" alt="A job form filled by the extension, with the popup open" loading="lazy" decoding="async"></button>
+                      <figcaption><b>1</b><strong class="text-white font-semibold">Fills the form.</strong> Reads each question and fills my saved answer. Solid green: filled. Dashed yellow: a guess to check. Dotted red: do it by hand.</figcaption>
                     </figure>
                     <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Caption size and look with live preview"><img src="media/shots/reel-captions/02.webp" width="405" height="900" alt="Caption size and look with live preview" loading="lazy" decoding="async"></button>
-                      <figcaption><b>2</b><strong class="text-white font-semibold">Size and look.</strong> Pick 2–3 words at a time for Reels and a ready-made look. The preview updates live.</figcaption>
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Fill summary and new questions"><img src="media/shots/job-form-autofill/02.webp" width="380" height="838" alt="The popup with a fill summary and new questions" loading="lazy" decoding="async"></button>
+                      <figcaption><b>2</b><strong class="text-white font-semibold">Answer once.</strong> A summary of every fill; new questions wait here, and short choices are one tap.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Manage answers page"><img src="media/shots/job-form-autofill/03.webp" width="1164" height="728" alt="The Manage answers page with grouped answers" loading="lazy" decoding="async"></button>
+                      <figcaption><b>3</b><strong class="text-white font-semibold">Manage answers.</strong> Grouped into About you, Work, Education and more, with search, quick edit and a backup file.</figcaption>
                     </figure>
                     <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Making your subtitles progress with Tamil text heard so far"><img src="media/shots/reel-captions/03.webp" width="405" height="900" alt="Making your subtitles progress with Tamil text heard so far" loading="lazy" decoding="async"></button>
-                      <figcaption><b>3</b><strong class="text-white font-semibold">Made on the phone.</strong> It reads the sound, finds where people speak, writes the words, then the English letters. No internet.</figcaption>
-                    </figure>
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Caption editor playing the video"><img src="media/shots/reel-captions/04.webp" width="405" height="900" alt="Caption editor playing the video" loading="lazy" decoding="async"></button>
-                      <figcaption><b>4</b><strong class="text-white font-semibold">Edit with the video.</strong> Captions play with the video. Tap any caption on the timeline or in the list to fix it.</figcaption>
-                    </figure>
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Motion options with karaoke sweep"><img src="media/shots/reel-captions/05.webp" width="405" height="900" alt="Motion options with karaoke sweep" loading="lazy" decoding="async"></button>
-                      <figcaption><b>5</b><strong class="text-white font-semibold">Motion.</strong> Make words pop in one by one or sweep like karaoke as they’re spoken.</figcaption>
-                    </figure>
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Font choices with Tamil looks"><img src="media/shots/reel-captions/06.webp" width="405" height="900" alt="Font choices with Tamil looks" loading="lazy" decoding="async"></button>
-                      <figcaption><b>6</b><strong class="text-white font-semibold">Fonts.</strong> 16 fonts, each with a matching Tamil look.</figcaption>
-                    </figure>
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Export options: video or subtitle file"><img src="media/shots/reel-captions/07.webp" width="405" height="900" alt="Export options: video or subtitle file" loading="lazy" decoding="async"></button>
-                      <figcaption><b>7</b><strong class="text-white font-semibold">Export.</strong> Burn the captions into an MP4, or save an .srt, .vtt or .ass file for other editors.</figcaption>
-                    </figure>
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Exported video with Tamil captions playing in Photos"><img src="media/shots/reel-captions/08.webp" width="405" height="900" alt="Exported video with Tamil captions playing in Photos" loading="lazy" decoding="async"></button>
-                      <figcaption><b>8</b><strong class="text-white font-semibold">Ready to post.</strong> The exported MP4 in Photos, with the captions burned in.</figcaption>
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: The popup in dark mode"><img src="media/shots/job-form-autofill/04.webp" width="380" height="838" alt="The popup in dark mode" loading="lazy" decoding="async"></button>
+                      <figcaption><b>4</b><strong class="text-white font-semibold">Light and dark.</strong> Follows the system theme; every colour passes WCAG AA contrast.</figcaption>
                     </figure>
                   </div>
                   <div class="gal-ctrl">
@@ -1215,25 +1253,24 @@
                     <button type="button" class="gal-btn gal-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="gal-icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="gal-icon-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
                     <button type="button" class="gal-btn gal-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
                   </div>
-                  <p class="gal-hint">A Tamil clip run through the app on the Android emulator · tap a picture to enlarge</p>
+                  <p class="gal-hint">Shown with test data · tap a picture to enlarge</p>
                 </div>
                 <div class="proj-text">
-                  <p class="proj-lead">Pick a video and a language, and it writes the captions in the original script, in English letters by sound (“vanakkam nanbargale”), or translated. Fix and style them, then export an MP4 with the captions burned in, or an <code>.srt</code> file. The video never leaves the phone.</p>
+                  <p class="proj-lead">It reads each field's label and matches it to my saved answers, by meaning for common fields like notice period and CTC and by wording for the rest. It saves what I type when I press Submit or Next, and it never submits for me.</p>
                   <h4 class="proj-sub">How it works</h4>
                   <ul class="proj-points">
-                    <li><b>A speech model per language.</b> Whisper fine-tunes for Tamil, Telugu, Kannada, Malayalam, Hindi and English run through Sherpa-ONNX, plus a Tanglish model that keeps English words in English. Silero VAD cuts the audio at pauses.</li>
-                    <li><b>English letters by sound.</b> A rule engine for each script writes words the way they sound, including changes the letters don't show: Tamil க is “k” in <em>kaadhal</em> but “g” in <em>magan</em>.</li>
-                    <li><b>Translation on the phone.</b> IndicTrans2 on ONNX Runtime translates sentence by sentence, then spreads each meaning over the captions by speaking time, so the English keeps pace with the talk.</li>
-                    <li><b>Editor and export.</b> Karaoke-style word timing, 16 fonts with matching Tamil looks, a full edit history, and MP4 export on the phone's video hardware with Media3.</li>
+                    <li><b>Fills the way job sites accept.</b> It opens custom dropdowns and picks from them, and turns “Immediate joiner” into 0 for a “notice period in days” box.</li>
+                    <li><b>Private.</b> Answers stay in Chrome's local storage, with no account, server or analytics. It never fills passwords, ID numbers, bank details, consent boxes or CAPTCHAs.</li>
+                    <li><b>Tested.</b> I tried it on 10 live applications on Greenhouse, Lever, Ashby, Workable and Teamtailor without submitting, and an automated run in headless Chrome makes 45 checks.</li>
                   </ul>
-                  <p class="proj-built"><span>Built with</span>Whisper · Sherpa-ONNX · IndicTrans2 · ONNX Runtime · Media3</p>
-                  <ul class="proj-facts"><li>6 languages + Tanglish</li><li>Android 10+</li><li>Open source · MIT</li></ul>
+                  <p class="proj-built"><span>Built with</span>JavaScript · Manifest V3 · Chrome DevTools Protocol · Node.js test runner</p>
+                  <ul class="proj-facts"><li>45 checks</li><li>Open source · MIT</li></ul>
                   <div class="proj-actions">
-                    <a class="btn-ghost" href="https://github.com/R-Dilipkumar/offline-reel-captions" target="_blank" rel="noopener">GitHub ↗</a>
-                    <a class="btn-solid" data-release-download href="https://github.com/R-Dilipkumar/offline-reel-captions/releases/latest">Download APK <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
+                    <a class="btn-ghost" href="https://github.com/R-Dilipkumar/job-form-autofill" target="_blank" rel="noopener">GitHub ↗</a>
+                    <a class="btn-solid" href="https://github.com/R-Dilipkumar/job-form-autofill/releases/latest" target="_blank" rel="noopener">Download <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
                     <button type="button" class="proj-close">Close</button>
                   </div>
-                  <p class="proj-release" data-release-info>Latest release on GitHub</p>
+                  <p class="proj-release">Install: unzip, then Load unpacked in Chrome. Web Store soon.</p>
                 </div>
               </div>
             </div>
@@ -1342,10 +1379,159 @@
           </div>
         </article>
 
-        <!-- Live Wallpaper Maker -->
-        <article class="proj spot reveal" id="live-wallpaper" data-proj data-kind="android" data-release-repo="R-Dilipkumar/live-wallpaper-maker-android" style="--acc:#00f3ff">
+        <!-- App Control -->
+        <article class="proj spot reveal proj-extra" id="app-control" data-proj data-kind="android" data-release-repo="R-Dilipkumar/shizuku-app-control" style="--acc:#00f3ff">
           <div class="proj-head">
             <div class="proj-meta"><span class="proj-num">07</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-fan" aria-hidden="true"><img src="media/shots/app-control/03.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/app-control/06.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/app-control/01.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
+            <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="app-control-more">App Control</button></h3>
+            <ul class="proj-tags"><li>Android</li><li>Shizuku</li><li>No root</li></ul>
+            <p class="proj-line">My phone felt laggy, so I built this the same day. It shows which app is using the RAM, closes the paused ones, and keeps apps like Instagram from restarting themselves.</p>
+            <span class="proj-open" aria-hidden="true"><span class="when-closed">See 6 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+          </div>
+          <div class="more-panel proj-panel" id="app-control-more" role="region" aria-label="App Control details" hidden>
+            <div class="more-clip">
+              <div class="proj-body">
+                <div class="gal" data-gallery style="--acc:#00f3ff" role="region" aria-roledescription="carousel" aria-label="Real screenshots from a POCO X7 Pro with Shizuku">
+                  <div class="gal-track" tabindex="0">
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: RAM in use bar split by app, with a label on the touched part: Android System, 644 MB"><img src="media/shots/app-control/01.webp" width="405" height="900" alt="RAM in use bar split by app, with a label on the touched part: Android System, 644 MB" loading="lazy" decoding="async"></button>
+                      <figcaption><b>1</b><strong class="text-white font-semibold">Which app holds which part.</strong> Touch the RAM bar and slide along it: a label names the app in each part and how much real RAM it holds.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: RAM in use 6.3 of 11 GB, Plenty free, and a button to close 21 paused apps"><img src="media/shots/app-control/02.webp" width="405" height="900" alt="RAM in use 6.3 of 11 GB, Plenty free, and a button to close 21 paused apps" loading="lazy" decoding="async"></button>
+                      <figcaption><b>2</b><strong class="text-white font-semibold">Is RAM the problem?</strong> RAM in use with a plain verdict, and one button that closes the paused apps Android keeps in memory.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: List of apps sorted by RAM with their state and lock icons"><img src="media/shots/app-control/03.webp" width="405" height="900" alt="List of apps sorted by RAM with their state and lock icons" loading="lazy" decoding="async"></button>
+                      <figcaption><b>3</b><strong class="text-white font-semibold">Every app by real RAM.</strong> Running, paused or system, sorted biggest first. Apps Android needs are locked, and so are your keyboard, SMS and phone apps.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: YouTube details: 203 MB, paused in memory, its parts, Stop and Open app settings"><img src="media/shots/app-control/04.webp" width="405" height="900" alt="YouTube details: 203 MB, paused in memory, its parts, Stop and Open app settings" loading="lazy" decoding="async"></button>
+                      <figcaption><b>4</b><strong class="text-white font-semibold">Look inside an app.</strong> Each part (process) of an app and the services running in it, with Stop or its settings page.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Stop YouTube sheet with the Keep closed until I open it option"><img src="media/shots/app-control/05.webp" width="405" height="900" alt="Stop YouTube sheet with the Keep closed until I open it option" loading="lazy" decoding="async"></button>
+                      <figcaption><b>5</b><strong class="text-white font-semibold">Keep it closed.</strong> Stop an app, and tick “Keep closed until I open it” for apps like Instagram that restart themselves within a second.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Game mode on, with the Quick Settings tile buttons and the hold-back list"><img src="media/shots/app-control/06.webp" width="405" height="900" alt="Game mode on, with the Quick Settings tile buttons and the hold-back list" loading="lazy" decoding="async"></button>
+                      <figcaption><b>6</b><strong class="text-white font-semibold">Game mode.</strong> Pick your games: while one is on screen, paused apps close and the apps you pick are held back. Quick Settings tiles for both.</figcaption>
+                    </figure>
+                  </div>
+                  <div class="gal-ctrl">
+                    <button type="button" class="gal-btn gal-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <div class="gal-dots"></div>
+                    <button type="button" class="gal-btn gal-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="gal-icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="gal-icon-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
+                    <button type="button" class="gal-btn gal-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                  </div>
+                  <p class="gal-hint">Real screenshots from a POCO X7 Pro (Android 16) with Shizuku · tap a picture to enlarge</p>
+                </div>
+                <div class="proj-text">
+                  <p class="proj-lead">Android hides other apps' memory from normal apps, so App Control runs Android's own tools through Shizuku, with no root. Game mode frees RAM while a game you pick is on screen, and every setting goes back when you leave it.</p>
+                  <h4 class="proj-sub">How it works</h4>
+                  <ul class="proj-points">
+                    <li><b>Honest numbers.</b> Android's per-app figure counts memory that sits in swap. On my phone, with 4.7 GB of swap, the apps added up to more than its RAM, so App Control subtracts each app's swap.</li>
+                    <li><b>Closing apps, and keeping them closed.</b> <code>am force-stop</code> and <code>am kill</code> close apps, and the background-restriction app-op keeps one from restarting itself. Every change is saved first, so a crash or reboot can't leave an app restricted.</li>
+                    <li><b>Tested on real output.</b> 35 unit tests run on output saved from the phone, which caught HyperOS format quirks.</li>
+                  </ul>
+                  <p class="proj-built"><span>Built with</span>Kotlin · Jetpack Compose · Shizuku · dumpsys and app-ops</p>
+                  <ul class="proj-facts"><li>Game mode</li><li>Quick Settings tiles</li><li>MIT</li></ul>
+                  <div class="proj-actions">
+                    <a class="btn-ghost" href="https://github.com/R-Dilipkumar/shizuku-app-control" target="_blank" rel="noopener">GitHub ↗</a>
+                    <a class="btn-solid" data-release-download href="https://github.com/R-Dilipkumar/shizuku-app-control/releases/latest">Download APK <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
+                    <button type="button" class="proj-close">Close</button>
+                  </div>
+                  <p class="proj-release" data-release-info>Latest release on GitHub</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Offline Reel Captions -->
+        <article class="proj spot reveal proj-extra" id="reel-captions" data-proj data-kind="android ai" data-release-repo="R-Dilipkumar/offline-reel-captions" style="--acc:#00f3ff">
+          <div class="proj-head">
+            <div class="proj-meta"><span class="proj-num">08</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-fan" aria-hidden="true"><img src="media/shots/reel-captions/02.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/reel-captions/04.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/reel-captions/08.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
+            <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="reel-captions-more">Offline Reel Captions</button></h3>
+            <ul class="proj-tags"><li>Android</li><li>Whisper</li><li>Offline</li></ul>
+            <p class="proj-line">It writes captions for Tamil, Tanglish and other Indian-language reels on the phone, in the script or the English letters your audience reads. I built it for South Indian creators.</p>
+            <span class="proj-open" aria-hidden="true"><span class="when-closed">See 8 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+          </div>
+          <div class="more-panel proj-panel" id="reel-captions-more" role="region" aria-label="Offline Reel Captions details" hidden>
+            <div class="more-clip">
+              <div class="proj-body">
+                <div class="gal" data-gallery style="--acc:#00f3ff" role="region" aria-roledescription="carousel" aria-label="A Tamil clip run through the app on the Android emulator">
+                  <div class="gal-track" tabindex="0">
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Setup: spoken language and caption type"><img src="media/shots/reel-captions/01.webp" width="405" height="900" alt="Setup: spoken language and caption type" loading="lazy" decoding="async"></button>
+                      <figcaption><b>1</b><strong class="text-white font-semibold">Choose the captions.</strong> Tamil speech, shown as it sounds in English letters, with the Tamil script as a second line.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Caption size and look with live preview"><img src="media/shots/reel-captions/02.webp" width="405" height="900" alt="Caption size and look with live preview" loading="lazy" decoding="async"></button>
+                      <figcaption><b>2</b><strong class="text-white font-semibold">Size and look.</strong> Pick 2–3 words at a time for Reels and a ready-made look. The preview updates live.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Making your subtitles progress with Tamil text heard so far"><img src="media/shots/reel-captions/03.webp" width="405" height="900" alt="Making your subtitles progress with Tamil text heard so far" loading="lazy" decoding="async"></button>
+                      <figcaption><b>3</b><strong class="text-white font-semibold">Made on the phone.</strong> It reads the sound, finds where people speak, writes the words, then the English letters. No internet.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Caption editor playing the video"><img src="media/shots/reel-captions/04.webp" width="405" height="900" alt="Caption editor playing the video" loading="lazy" decoding="async"></button>
+                      <figcaption><b>4</b><strong class="text-white font-semibold">Edit with the video.</strong> Captions play with the video. Tap any caption on the timeline or in the list to fix it.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Motion options with karaoke sweep"><img src="media/shots/reel-captions/05.webp" width="405" height="900" alt="Motion options with karaoke sweep" loading="lazy" decoding="async"></button>
+                      <figcaption><b>5</b><strong class="text-white font-semibold">Motion.</strong> Make words pop in one by one or sweep like karaoke as they’re spoken.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Font choices with Tamil looks"><img src="media/shots/reel-captions/06.webp" width="405" height="900" alt="Font choices with Tamil looks" loading="lazy" decoding="async"></button>
+                      <figcaption><b>6</b><strong class="text-white font-semibold">Fonts.</strong> 16 fonts, each with a matching Tamil look.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Export options: video or subtitle file"><img src="media/shots/reel-captions/07.webp" width="405" height="900" alt="Export options: video or subtitle file" loading="lazy" decoding="async"></button>
+                      <figcaption><b>7</b><strong class="text-white font-semibold">Export.</strong> Burn the captions into an MP4, or save an .srt, .vtt or .ass file for other editors.</figcaption>
+                    </figure>
+                    <figure class="gal-slide phone">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Exported video with Tamil captions playing in Photos"><img src="media/shots/reel-captions/08.webp" width="405" height="900" alt="Exported video with Tamil captions playing in Photos" loading="lazy" decoding="async"></button>
+                      <figcaption><b>8</b><strong class="text-white font-semibold">Ready to post.</strong> The exported MP4 in Photos, with the captions burned in.</figcaption>
+                    </figure>
+                  </div>
+                  <div class="gal-ctrl">
+                    <button type="button" class="gal-btn gal-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <div class="gal-dots"></div>
+                    <button type="button" class="gal-btn gal-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="gal-icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="gal-icon-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
+                    <button type="button" class="gal-btn gal-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                  </div>
+                  <p class="gal-hint">A Tamil clip run through the app on the Android emulator · tap a picture to enlarge</p>
+                </div>
+                <div class="proj-text">
+                  <p class="proj-lead">Pick a video and a language, and it writes the captions in the original script, in English letters by sound (“vanakkam nanbargale”), or translated. Fix and style them, then export an MP4 with the captions burned in, or an <code>.srt</code> file. The video never leaves the phone.</p>
+                  <h4 class="proj-sub">How it works</h4>
+                  <ul class="proj-points">
+                    <li><b>A speech model per language.</b> Whisper fine-tunes for Tamil, Telugu, Kannada, Malayalam, Hindi and English run through Sherpa-ONNX, plus a Tanglish model that keeps English words in English. Silero VAD cuts the audio at pauses.</li>
+                    <li><b>English letters by sound.</b> A rule engine for each script writes words the way they sound, including changes the letters don't show: Tamil க is “k” in <em>kaadhal</em> but “g” in <em>magan</em>.</li>
+                    <li><b>Translation on the phone.</b> IndicTrans2 on ONNX Runtime translates sentence by sentence, then spreads each meaning over the captions by speaking time, so the English keeps pace with the talk.</li>
+                    <li><b>Editor and export.</b> Karaoke-style word timing, 16 fonts with matching Tamil looks, a full edit history, and MP4 export on the phone's video hardware with Media3.</li>
+                  </ul>
+                  <p class="proj-built"><span>Built with</span>Whisper · Sherpa-ONNX · IndicTrans2 · ONNX Runtime · Media3</p>
+                  <ul class="proj-facts"><li>6 languages + Tanglish</li><li>Android 10+</li><li>Open source · MIT</li></ul>
+                  <div class="proj-actions">
+                    <a class="btn-ghost" href="https://github.com/R-Dilipkumar/offline-reel-captions" target="_blank" rel="noopener">GitHub ↗</a>
+                    <a class="btn-solid" data-release-download href="https://github.com/R-Dilipkumar/offline-reel-captions/releases/latest">Download APK <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
+                    <button type="button" class="proj-close">Close</button>
+                  </div>
+                  <p class="proj-release" data-release-info>Latest release on GitHub</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Live Wallpaper Maker -->
+        <article class="proj spot reveal proj-extra" id="live-wallpaper" data-proj data-kind="android" data-release-repo="R-Dilipkumar/live-wallpaper-maker-android" style="--acc:#00f3ff">
+          <div class="proj-head">
+            <div class="proj-meta"><span class="proj-num">09</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan" aria-hidden="true"><img src="media/shots/live-wallpaper/06.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/live-wallpaper/12.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/live-wallpaper/05.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="live-wallpaper-more">Live Wallpaper Maker</button></h3>
             <ul class="proj-tags"><li>Android</li><li>OpenGL ES</li><li>MediaCodec</li></ul>
@@ -1437,9 +1623,9 @@
         </article>
 
         <!-- ASIAN MOBA 5v5 Tournament -->
-        <article class="proj spot reveal" id="asian-moba" data-proj data-kind="web ai" style="--acc:#ffaa00">
+        <article class="proj spot reveal proj-extra" id="asian-moba" data-proj data-kind="web ai" style="--acc:#ffaa00">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">08</span><span class="proj-status"><i></i><span>Live prototype</span></span></div>
+            <div class="proj-meta"><span class="proj-num">10</span><span class="proj-status"><i></i><span>Live prototype</span></span></div>
             <div class="proj-fan" aria-hidden="true"><img src="media/shots/asian-moba/06.webp" width="416" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/asian-moba/09.webp" width="416" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/asian-moba/07.webp" width="416" height="900" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="asian-moba-more">ASIAN MOBA 5v5 Tournament</button></h3>
             <ul class="proj-tags"><li>Web app</li><li>Firebase</li><li>Gemini</li></ul>
@@ -1519,9 +1705,9 @@
         </article>
 
         <!-- Preflight Agent Skill -->
-        <article class="proj spot reveal" id="preflight" data-proj data-kind="ai" data-release-repo="R-Dilipkumar/preflight-agent-skill" style="--acc:#ff007f">
+        <article class="proj spot reveal proj-extra" id="preflight" data-proj data-kind="ai" data-release-repo="R-Dilipkumar/preflight-agent-skill" style="--acc:#ff007f">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">09</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">11</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/preflight/04.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/preflight/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="preflight-more">Preflight Agent Skill</button></h3>
             <ul class="proj-tags"><li>AI agents</li><li>Markdown</li><li>Open source</li></ul>
@@ -1589,9 +1775,9 @@
         </article>
 
         <!-- Agent House Rules -->
-        <article class="proj spot reveal" id="agent-house-rules" data-proj data-kind="ai" style="--acc:#ff007f">
+        <article class="proj spot reveal proj-extra" id="agent-house-rules" data-proj data-kind="ai" style="--acc:#ff007f">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">10</span><span class="proj-status"><i></i><span>Open source</span></span></div>
+            <div class="proj-meta"><span class="proj-num">12</span><span class="proj-status"><i></i><span>Open source</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/agent-house-rules/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/agent-house-rules/01.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="agent-house-rules-more">Agent House Rules</button></h3>
             <ul class="proj-tags"><li>AI agents</li><li>Markdown</li><li>Open source</li></ul>
@@ -1645,9 +1831,9 @@
         </article>
 
         <!-- Code Unslop -->
-        <article class="proj spot reveal" id="code-unslop" data-proj data-kind="ai" style="--acc:#ff007f">
+        <article class="proj spot reveal proj-extra" id="code-unslop" data-proj data-kind="ai" style="--acc:#ff007f">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">11</span><span class="proj-status"><i></i><span>Open source</span></span></div>
+            <div class="proj-meta"><span class="proj-num">13</span><span class="proj-status"><i></i><span>Open source</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/code-unslop/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/code-unslop/01.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="code-unslop-more">Code Unslop</button></h3>
             <ul class="proj-tags"><li>AI agents</li><li>Markdown</li><li>Open source</li></ul>
@@ -1700,77 +1886,10 @@
           </div>
         </article>
 
-        <!-- Insta Search -->
-        <article class="proj spot reveal" id="insta-search" data-proj data-kind="ai" data-release-repo="R-Dilipkumar/insta-search" style="--acc:#ff007f">
-          <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">12</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
-            <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/insta-search/04.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/insta-search/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
-            <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="insta-search-more">Insta Search</button></h3>
-            <ul class="proj-tags"><li>MCP server</li><li>Claude skill</li><li>Python</li></ul>
-            <p class="proj-line">Plenty of good ideas live in Instagram reels, so I built a way for Claude to read them: the caption, what's said and only the frames that matter, then checked notes I can build from. The turning letters of my name at the top of this page came from one of those notes.</p>
-            <span class="proj-open" aria-hidden="true"><span class="when-closed">See 5 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
-          </div>
-          <div class="more-panel proj-panel" id="insta-search-more" role="region" aria-label="Insta Search details" hidden>
-            <div class="more-clip">
-              <div class="proj-body">
-                <div class="gal" data-gallery style="--acc:#ff007f" role="region" aria-roledescription="carousel" aria-label="Insta Search's real files and output">
-                  <div class="gal-track" tabindex="0">
-                    <figure class="gal-slide wide">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: The project folder"><img src="media/shots/insta-search/01.webp" width="1280" height="800" alt="The project folder" loading="lazy" decoding="async"></button>
-                      <figcaption><b>1</b><strong class="text-white font-semibold">A small Python program and a skill.</strong> The engine fetches a reel, turns the speech into text and cuts frames; the skill tells Claude how to use it.</figcaption>
-                    </figure>
-                    <figure class="gal-slide wide">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: read_reel and get_frames in server.py"><img src="media/shots/insta-search/02.webp" width="1280" height="800" alt="read_reel and get_frames in server.py" loading="lazy" decoding="async"></button>
-                      <figcaption><b>2</b><strong class="text-white font-semibold">Two MCP tools.</strong> <code>read_reel</code> gives Claude the caption and timed speech; <code>get_frames</code> gives it a strip of frames from any stretch of seconds.</figcaption>
-                    </figure>
-                    <figure class="gal-slide wide">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: When the skill pulls frames"><img src="media/shots/insta-search/03.webp" width="1280" height="800" alt="When the skill pulls frames" loading="lazy" decoding="async"></button>
-                      <figcaption><b>3</b><strong class="text-white font-semibold">Frames only where needed.</strong> Caption and speech come first. Frames are pulled only for visual moments, timed from the speech.</figcaption>
-                    </figure>
-                    <figure class="gal-slide wide">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Summary of the research it wrote for this site"><img src="media/shots/insta-search/04.webp" width="1280" height="800" alt="Summary of the research it wrote for this site" loading="lazy" decoding="async"></button>
-                      <figcaption><b>4</b><strong class="text-white font-semibold">A research file to build from.</strong> The summary it wrote for this portfolio: what the reel showed, what fits, and what to skip.</figcaption>
-                    </figure>
-                    <figure class="gal-slide wide">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: One finding with its build prompt"><img src="media/shots/insta-search/05.webp" width="1280" height="800" alt="One finding with its build prompt" loading="lazy" decoding="async"></button>
-                      <figcaption><b>5</b><strong class="text-white font-semibold">Each finding ends in a build prompt.</strong> How the effect behaves, how to build it, effort, fit, and a prompt an AI can build from.</figcaption>
-                    </figure>
-                  </div>
-                  <div class="gal-ctrl">
-                    <button type="button" class="gal-btn gal-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                    <div class="gal-dots"></div>
-                    <button type="button" class="gal-btn gal-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="gal-icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="gal-icon-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
-                    <button type="button" class="gal-btn gal-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                  </div>
-                  <p class="gal-hint">The tool's real files and the notes it wrote for this site · tap a picture to enlarge</p>
-                </div>
-                <div class="proj-text">
-                  <p class="proj-lead">It runs on my PC as a local MCP server, the standard way Claude apps call local tools, with a Claude skill that holds the routine. Reels are read logged out, and the speech is turned into text on the PC, not sent anywhere.</p>
-                  <h4 class="proj-sub">How it works</h4>
-                  <ul class="proj-points">
-                    <li><b>Read.</b> It fetches a public reel with yt-dlp and makes a timed transcript with faster-whisper, so Claude gets the caption and every word with its second.</li>
-                    <li><b>Look only where needed.</b> An overview shows every scene change; Claude then asks for a strip of up to 16 labelled frames from the seconds the speech points at, instead of every frame.</li>
-                    <li><b>Check and write.</b> Claims are checked on the web and marked confirmed, corrected or not found, then written to <code>instagram-research.md</code> with a build prompt for each idea.</li>
-                  </ul>
-                  <p class="proj-built"><span>Built with</span>Python · MCP · yt-dlp · faster-whisper · ffmpeg · Claude Code</p>
-                  <ul class="proj-facts"><li>v0.1.0</li><li>Runs on your PC</li><li>Open source · MIT</li></ul>
-                  <div class="proj-actions">
-                    <a class="btn-ghost" href="https://github.com/R-Dilipkumar/insta-search" target="_blank" rel="noopener">GitHub ↗</a>
-                    <a class="btn-ghost" href="https://r-dilipkumar.github.io/insta-search/research.html" target="_blank" rel="noopener">Research page ↗</a>
-                    <a class="btn-solid" href="https://github.com/R-Dilipkumar/insta-search/releases/latest" target="_blank" rel="noopener">Get v0.1.0 <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
-                    <button type="button" class="proj-close">Close</button>
-                  </div>
-                  <p class="proj-release">Latest release on GitHub</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
         <!-- Mouse Config -->
-        <article class="proj spot reveal" id="mouse-config" data-proj data-kind="windows" data-release-repo="R-Dilipkumar/universal-mouse-config" style="--acc:#ffaa00">
+        <article class="proj spot reveal proj-extra" id="mouse-config" data-proj data-kind="windows" data-release-repo="R-Dilipkumar/universal-mouse-config" style="--acc:#ffaa00">
           <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">13</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-meta"><span class="proj-num">14</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/mouse-config/04.webp" width="1164" height="752" alt="" loading="lazy" decoding="async"><img src="media/shots/mouse-config/01.webp" width="1164" height="752" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="mouse-config-more">Mouse Config</button></h3>
             <ul class="proj-tags"><li>Windows</li><li>C#</li><li>USB HID</li></ul>
@@ -1830,68 +1949,6 @@
           </div>
         </article>
 
-        <!-- Job Form Autofill -->
-        <article class="proj spot reveal" id="job-form-autofill" data-proj data-kind="web" data-release-repo="R-Dilipkumar/job-form-autofill" style="--acc:#ffaa00">
-          <div class="proj-head">
-            <div class="proj-meta"><span class="proj-num">14</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
-            <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/job-form-autofill/03.webp" width="1164" height="728" alt="" loading="lazy" decoding="async"><img src="media/shots/job-form-autofill/01.webp" width="1164" height="728" alt="" loading="lazy" decoding="async"></div>
-            <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="job-form-autofill-more">Job Form Autofill</button></h3>
-            <ul class="proj-tags"><li>Chrome extension</li><li>JavaScript</li><li>No AI</li></ul>
-            <p class="proj-line">Filling job forms with an AI browser agent used up my daily credits. So I wrote a Chrome extension that does it with no AI: answer once, and the next forms fill themselves.</p>
-            <span class="proj-open" aria-hidden="true"><span class="when-closed">See 4 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
-          </div>
-          <div class="more-panel proj-panel" id="job-form-autofill-more" role="region" aria-label="Job Form Autofill details" hidden>
-            <div class="more-clip">
-              <div class="proj-body">
-                <div class="gal" data-gallery style="--acc:#00f3ff" role="region" aria-roledescription="carousel" aria-label="The Chrome extension, shown with test data">
-                  <div class="gal-track" tabindex="0">
-                    <figure class="gal-slide wide">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: A job form filled by the extension"><img src="media/shots/job-form-autofill/01.webp" width="1164" height="728" alt="A job form filled by the extension, with the popup open" loading="lazy" decoding="async"></button>
-                      <figcaption><b>1</b><strong class="text-white font-semibold">Fills the form.</strong> Reads each question and fills my saved answer. Solid green: filled. Dashed yellow: a guess to check. Dotted red: do it by hand.</figcaption>
-                    </figure>
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Fill summary and new questions"><img src="media/shots/job-form-autofill/02.webp" width="380" height="838" alt="The popup with a fill summary and new questions" loading="lazy" decoding="async"></button>
-                      <figcaption><b>2</b><strong class="text-white font-semibold">Answer once.</strong> A summary of every fill; new questions wait here, and short choices are one tap.</figcaption>
-                    </figure>
-                    <figure class="gal-slide wide">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: Manage answers page"><img src="media/shots/job-form-autofill/03.webp" width="1164" height="728" alt="The Manage answers page with grouped answers" loading="lazy" decoding="async"></button>
-                      <figcaption><b>3</b><strong class="text-white font-semibold">Manage answers.</strong> Grouped into About you, Work, Education and more, with search, quick edit and a backup file.</figcaption>
-                    </figure>
-                    <figure class="gal-slide phone">
-                      <button type="button" class="gal-zoom" aria-label="Enlarge: The popup in dark mode"><img src="media/shots/job-form-autofill/04.webp" width="380" height="838" alt="The popup in dark mode" loading="lazy" decoding="async"></button>
-                      <figcaption><b>4</b><strong class="text-white font-semibold">Light and dark.</strong> Follows the system theme; every colour passes WCAG AA contrast.</figcaption>
-                    </figure>
-                  </div>
-                  <div class="gal-ctrl">
-                    <button type="button" class="gal-btn gal-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                    <div class="gal-dots"></div>
-                    <button type="button" class="gal-btn gal-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="gal-icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="gal-icon-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
-                    <button type="button" class="gal-btn gal-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                  </div>
-                  <p class="gal-hint">Shown with test data · tap a picture to enlarge</p>
-                </div>
-                <div class="proj-text">
-                  <p class="proj-lead">It reads each field's label and matches it to my saved answers, by meaning for common fields like notice period and CTC and by wording for the rest. It saves what I type when I press Submit or Next, and it never submits for me.</p>
-                  <h4 class="proj-sub">How it works</h4>
-                  <ul class="proj-points">
-                    <li><b>Fills the way job sites accept.</b> It opens custom dropdowns and picks from them, and turns “Immediate joiner” into 0 for a “notice period in days” box.</li>
-                    <li><b>Private.</b> Answers stay in Chrome's local storage, with no account, server or analytics. It never fills passwords, ID numbers, bank details, consent boxes or CAPTCHAs.</li>
-                    <li><b>Tested.</b> I tried it on 10 live applications on Greenhouse, Lever, Ashby, Workable and Teamtailor without submitting, and an automated run in headless Chrome makes 45 checks.</li>
-                  </ul>
-                  <p class="proj-built"><span>Built with</span>JavaScript · Manifest V3 · Chrome DevTools Protocol · Node.js test runner</p>
-                  <ul class="proj-facts"><li>45 checks</li><li>Open source · MIT</li></ul>
-                  <div class="proj-actions">
-                    <a class="btn-ghost" href="https://github.com/R-Dilipkumar/job-form-autofill" target="_blank" rel="noopener">GitHub ↗</a>
-                    <a class="btn-solid" href="https://github.com/R-Dilipkumar/job-form-autofill/releases/latest" target="_blank" rel="noopener">Download <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
-                    <button type="button" class="proj-close">Close</button>
-                  </div>
-                  <p class="proj-release">Install: unzip, then Load unpacked in Chrome. Web Store soon.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
       </div>
 
       <div class="also" data-also>
@@ -1924,6 +1981,27 @@
           </article>
         </div>
       </div>
+
+      <div class="more-projects-bar">
+        <button type="button" class="more-projects" data-more-projects aria-expanded="false">
+          <span class="when-closed">More projects <span class="more-projects-count">8 more, plus 2 hardware builds</span></span><span class="when-open">Show fewer projects</span>
+          <svg class="more-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- WRITING (draft: review before it goes live) -->
+    <section id="writing" data-rail-label="Writing" data-rail-color="#ffaa00" class="py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto min-w-0 w-full">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-8 sm:mb-10 reveal min-w-0">
+        <h2 class="font-anton text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white uppercase tracking-wide leading-none break-words">Notes from <br><span class="text-transparent" style="-webkit-text-stroke: 1px #ffaa00;">The Build.</span></h2>
+        <p class="sec-note md:text-right">Writing</p>
+      </div>
+      <article class="card spot reveal max-w-3xl" style="--acc:#ffaa00">
+        <p class="card-kicker">Draft · 13 Dec 2026 · 4 min read</p>
+        <h3 class="card-title">How I got a 4B model to call tools reliably</h3>
+        <p class="card-text">What a small on-device model kept getting wrong when calling tools in Rodeai, and the fix for each: a shorter tool list, finishing half-written calls, catching promises with no action, and error messages written for the model.</p>
+        <a href="writing-tool-calls.html" class="btn-ghost mt-5">Read the draft <span aria-hidden="true">→</span></a>
+      </article>
     </section>
 
     <!-- RESEARCH & SELF-LEARNING -->
@@ -2049,10 +2127,10 @@
     <section id="academics" data-rail-label="Academics" data-rail-color="#00f3ff" class="py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto min-w-0 w-full">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-8 sm:mb-10 reveal min-w-0">
         <h2 class="font-anton text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white uppercase tracking-wide leading-none break-words">Academics.</h2>
-        <p class="sec-note md:text-right">Degree &amp; school</p>
+        <p class="sec-note md:text-right">Degree</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 min-w-0 w-full">
+      <div class="grid grid-cols-1 gap-3 sm:gap-4 min-w-0 w-full max-w-3xl">
         <!-- University -->
         <article class="card spot reveal" style="--acc:#00f3ff">
           <p class="card-kicker">Kongu Engineering College · 2020 – 2024</p>
@@ -2064,15 +2142,6 @@
           <ul class="chips"><li>Python: Grade O</li><li>PLC: Grade O</li><li>C programming: A+</li><li>LabVIEW: A+</li><li>Microcontrollers: A+</li><li>Robotics Club</li><li>ISTE</li></ul>
         </article>
 
-        <!-- Schooling -->
-        <article class="card spot reveal" style="--acc:#ff007f">
-          <p class="card-kicker">S.S.M. Lakshmi Ammal Matric Higher Sec School, Komarapalayam</p>
-          <h3 class="card-title">School</h3>
-          <dl class="school">
-            <div><dt>HSC (Class XII) · 2020</dt><dd>70.3%</dd></div>
-            <div><dt>SSLC (Class X) · 2018</dt><dd><span class="tag tag-pink">Top 10 in class</span>87.2%</dd></div>
-          </dl>
-        </article>
       </div>
     </section>
 
@@ -2083,7 +2152,7 @@
         <p class="sec-note md:text-right">Tools, honors &amp; certificates</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 items-start gap-3 sm:gap-4 min-w-0 w-full">
+      <div class="grid grid-cols-1 md:grid-cols-2 items-start gap-3 sm:gap-4 min-w-0 w-full">
         <article class="card spot reveal" style="--acc:#ff007f">
           <h3 class="skill-title">AI &amp; LLMs</h3>
           <ul class="chips"><li>LLM APIs (Python)</li><li>Structured prompts and outputs</li><li>Agent workflows (ICM)</li><li>Claude Code</li><li>Agent skills (SKILL.md)</li><li>Gemini vision on Vertex AI</li></ul>
@@ -2103,20 +2172,6 @@
           <ul class="chips"><li>HTML &amp; CSS</li><li>JavaScript</li><li>React</li><li>TypeScript</li><li>Firebase</li><li>Chrome extensions (Manifest V3)</li></ul>
           <div class="more-panel" id="sk-web-more" hidden><div class="more-clip"><ul class="chips pt-2"><li>Tailwind CSS</li><li>Three.js</li><li>Vite</li><li>Cloud Functions</li><li>Vertex AI</li><li>Firestore</li><li>Cloud Storage</li><li>Email-link Auth</li><li>Security rules</li><li>Cloud Scheduler</li><li>Firebase Emulator Suite</li><li>WCAG accessibility checks</li></ul></div></div>
           <button type="button" class="more-btn mt-4" aria-expanded="false" aria-controls="sk-web-more"><span class="when-closed">+12 more</span><span class="when-open">Show less</span><svg class="more-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-        </article>
-
-        <article class="card spot reveal" style="--acc:#00f3ff">
-          <h3 class="skill-title">Enterprise ERP</h3>
-          <ul class="chips"><li>SuiteScript 2.1</li><li>SuiteFlow</li><li>SuiteAnalytics</li><li>Saved Searches</li><li>RESTlets</li><li>Suitelets</li></ul>
-          <div class="more-panel" id="sk-erp-more" hidden><div class="more-clip"><ul class="chips pt-2"><li>Client Scripts</li><li>User Event Scripts</li><li>Scheduled Scripts</li><li>Client ledgers</li><li>Coupa</li><li>Filevine</li><li>Zapier</li><li>OAuth 2.0 / TBA</li><li>Google Apps Script</li></ul></div></div>
-          <button type="button" class="more-btn mt-4" aria-expanded="false" aria-controls="sk-erp-more"><span class="when-closed">+9 more</span><span class="when-open">Show less</span><svg class="more-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-        </article>
-
-        <article class="card spot reveal" style="--acc:#ffaa00">
-          <h3 class="skill-title">Robotics &amp; embedded</h3>
-          <ul class="chips"><li>FANUC robots</li><li>Allen-Bradley PLCs</li><li>SolidWorks</li><li>ESP32</li><li>Arduino</li><li>LabVIEW</li></ul>
-          <div class="more-panel" id="sk-robotics-more" hidden><div class="more-clip"><ul class="chips pt-2"><li>PCB design</li><li>USB HID (Raw Input, feature reports)</li></ul></div></div>
-          <button type="button" class="more-btn mt-4" aria-expanded="false" aria-controls="sk-robotics-more"><span class="when-closed">+2 more</span><span class="when-open">Show less</span><svg class="more-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </article>
 
         <article class="card spot reveal" style="--acc:#e5e7eb">
@@ -2377,42 +2432,6 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // --- Dynamic Role Typing Effect ---
-    const roles = ["AI & SOFTWARE DEVELOPER", "LLM & AGENT WORKFLOWS", "ENTERPRISE AUTOMATION", "SELF-DRIVEN LEARNER", "MECHATRONICS ENGINEER"];
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    const dynamicTextElement = document.getElementById('dynamic-text');
-
-    function typeEffect() {
-      const currentRole = roles[roleIndex];
-      
-      if (isDeleting) {
-        dynamicTextElement.innerText = currentRole.substring(0, charIndex - 1);
-        charIndex--;
-      } else {
-        dynamicTextElement.innerText = currentRole.substring(0, charIndex + 1);
-        charIndex++;
-      }
-
-      let typeSpeed = isDeleting ? 40 : 100;
-
-      if (!isDeleting && charIndex === currentRole.length) {
-        typeSpeed = 2000; // Pause at end
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        typeSpeed = 500; // Pause before new word
-      }
-      setTimeout(typeEffect, typeSpeed);
-    }
-    if (reduceMotion) {
-      dynamicTextElement.innerText = roles[0];
-      dynamicTextElement.classList.remove('typing-cursor');
-    } else {
-      setTimeout(typeEffect, 1000);
-    }
-
     // --- Scroll Reveal Observer ---
     const observer = new IntersectionObserver((entries) => {
       let batch = 0;
@@ -2898,8 +2917,9 @@
       chips.forEach((chip) => {
         const filter = chip.dataset.filter;
         const count = chip.querySelector('[data-count]');
-        if (count) count.textContent = String(items.filter((el) => matches(el, filter)).length);
+        if (count) count.textContent = String((filter === 'all' ? rows : items).filter((el) => matches(el, filter)).length);
         chip.addEventListener('click', () => {
+          showAllProjects();
           chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
           items.forEach((el) => {
             const show = matches(el, filter);
@@ -2957,7 +2977,7 @@
         let nearest = null;
         let nearestGap = Infinity;
         rows.forEach((row) => {
-          if (row.hidden) return;
+          if (row.hidden || !row.getClientRects().length) return;
           const box = row.getBoundingClientRect();
           const gap = Math.max(0, box.top - middle, middle - box.bottom);
           if (gap < nearestGap) {
@@ -3149,6 +3169,56 @@
       document.documentElement.classList.add('has-rail');
       measure();
     }
+
+    function setupHeroDemo(box) {
+      const video = box.querySelector('video');
+      const play = box.querySelector('[data-demo-play]');
+      const link = navigator.connection;
+      const slow = Boolean(link && (link.saveData || /(^|-)(2g|3g)$/.test(link.effectiveType || '')));
+      const load = () => { if (!video.getAttribute('src')) video.src = video.dataset.src; };
+      const start = () => {
+        load();
+        video.play().then(() => box.classList.add('is-playing')).catch(() => { play.hidden = false; });
+      };
+      video.addEventListener('error', () => { box.classList.remove('is-playing'); box.classList.add('is-broken'); video.hidden = true; play.hidden = true; });
+      video.addEventListener('playing', () => box.classList.add('is-playing'));
+      if (reduceMotion || slow) {
+        play.hidden = false;
+        play.addEventListener('click', () => { play.hidden = true; video.controls = true; start(); });
+        return;
+      }
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) start();
+        else if (!video.paused) video.pause();
+      }, { threshold: 0.25 }).observe(box);
+    }
+    const heroDemo = document.querySelector('[data-hero-demo]');
+    if (heroDemo) setupHeroDemo(heroDemo);
+
+    const projectsSection = document.getElementById('projects');
+    const moreProjects = document.querySelector('[data-more-projects]');
+    function showAllProjects() {
+      projectsSection?.classList.remove('is-collapsed');
+      moreProjects?.setAttribute('aria-expanded', 'true');
+    }
+    function revealLinkedProject() {
+      const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+      if (target?.classList.contains('proj-extra')) showAllProjects();
+    }
+    revealLinkedProject();
+    window.addEventListener('hashchange', revealLinkedProject);
+    moreProjects?.addEventListener('click', () => {
+      const collapsing = !projectsSection.classList.contains('is-collapsed');
+      if (!collapsing) {
+        showAllProjects();
+        return;
+      }
+      projectRows?.rows.filter((row) => row.classList.contains('proj-extra') && row.classList.contains('is-open')).forEach((row) => projectRows.close(row, true));
+      projectsSection.classList.add('is-collapsed');
+      moreProjects.setAttribute('aria-expanded', 'false');
+      const top = projectsSection.querySelector('.proj-extra')?.previousElementSibling?.getBoundingClientRect().bottom ?? 0;
+      if (top < 0) moreProjects.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
 
     const projectList = document.querySelector('[data-proj-list]');
     const projectRows = projectList ? setupProjects(projectList) : null;

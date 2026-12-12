@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rodeai case study | Dilipkumar Ravichandran</title>
+  <meta name="description" content="How I built Rodeai, an AI agent for Android that runs offline on the phone and makes its own tools: the problem, how it works, what's tested and what I learned.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Rodeai: an offline AI agent for Android that makes its own tools">
+  <meta property="og:description" content="The problem, how it works (self-made tools, tool-call fixes, memory), what's tested and what isn't, and what I learned.">
+  <meta property="og:url" content="https://r-dilipkumar.github.io/rodeai.html">
+  <meta property="og:image" content="https://r-dilipkumar.github.io/media/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://r-dilipkumar.github.io/media/og-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="./#rodeai">← Back to the portfolio</a>
+
+    <p class="kicker">Case study · Android · on-device AI</p>
+    <h1>Rodeai: an AI agent that makes its own tools</h1>
+    <p class="lead">Most phone assistants come with a fixed list of things they can do. If nobody built it in, they can't do it. Rodeai starts with ten small building blocks, and when you ask for something none of them covers, it works it out on the phone and saves the steps as a new tool. The model runs on the phone itself: no cloud, no account, no root.</p>
+
+    <div class="shots">
+      <figure><img src="media/shots/rodeai/01.webp" width="405" height="900" alt="A chat turning the flashlight on and off and reading the battery" loading="lazy" decoding="async"><figcaption>One-step requests</figcaption></figure>
+      <figure><img src="media/shots/rodeai/03.webp" width="405" height="900" alt="Tools tab: what it can reach and the tools the chat made" loading="lazy" decoding="async"><figcaption>Tools the chat made</figcaption></figure>
+      <figure><img src="media/shots/rodeai/04.webp" width="405" height="900" alt="The Log with each request and tool call" loading="lazy" decoding="async"><figcaption>The Log keeps every step</figcaption></figure>
+    </div>
+
+    <h2>The problem</h2>
+    <p>I was always fascinated by Google Assistant: you say what you want and the phone does it. I wanted that, but offline. The problem was that offline models were too weak to do it on their own. So I built a harness around the model: the app gives a small model a short list of tools, runs each call safely, and fixes the small mistakes it keeps making.</p>
+    <p>The model is Gemma 4 E4B, a GGUF file of about 4.6 GB run through llama.cpp from Kotlin. It needs an Android 12+ phone with about 8 GB of memory or more.</p>
+
+    <h2>How it works</h2>
+
+    <h3>Tools it makes itself</h3>
+    <p>There's no "text" tool. The first time you ask "text dad that I'm on my way", it works one out from the blocks: it looks up the contact with <code>read_data</code>, opens a message with <code>do</code>, and saves the steps with <code>save_tool</code>. It tried <code>send</code> first, got an error, then used <code>sendto</code>, and the tool it saved keeps the way that worked. (This one is from my PC test, with the same model and a made-up phone answering each step.)</p>
+<pre><code>text_contact: Sends a text message to a contact by name.
+  1. read_data what=contacts find={name} one=true
+  2. do action=sendto target=smsto:{step1} text={message}</code></pre>
+    <p>A saved tool is plain steps with <code>{blanks}</code> for the parts that change. A few rules keep it honest:</p>
+    <ul>
+      <li>It can only save steps that already worked in the same chat. <code>save_tool</code> checks each one.</li>
+      <li>A new tool asks before its first run.</li>
+      <li>Every tool it made shows in the Tools tab in plain words, where you can switch it off, edit it or delete it.</li>
+      <li><code>look_inside</code> reads an app's manifest to see what it accepts from other apps, so it can use apps nobody wrote code for.</li>
+    </ul>
+
+    <h3>Fixes for a small model's tool calls</h3>
+    <p>Getting a ~4B model to pick the right tool and write the call correctly, step after step, took most of my time. Each small mistake broke the whole chain, so the app catches them:</p>
+    <ul>
+      <li>It typed a call as plain text, like <code>find_app{...}</code>. The app spots the tool name and asks again with the call already started.</li>
+      <li>It said "I'll open that" or "I can't open the camera" with no call behind it. The app catches that and asks once more with a tool call opened.</li>
+      <li>It made up tool names or mixed up common actions, like texting a <code>tel:</code> number. The error says exactly what to use instead.</li>
+      <li>It filled its context with old results. Only the newest reply keeps full tool results; older ones shrink to one line.</li>
+    </ul>
+    <p>The whole list is in the <a href="writing-tool-calls.html">write-up on tool calls</a>.</p>
+
+    <h3>Memory</h3>
+    <p>The model forgets everything when a chat ends, so memory is plain Markdown files in the app's own folder: one memory note with a dated line per fact, read in every chat, and saved chats, one file a day. Search is keyword search on SQLite FTS5, ranked with BM25. A newer fact with the same subject replaces the older line instead of piling up.</p>
+
+    <h3>Safety</h3>
+    <p>Every tool says whether a call reads, changes or is dangerous. Risky steps ask first, and anything permanent always asks. Once the model has read outside text, like a screen or a file, every call that could send data out asks first. Shell commands are checked in code, and things like a factory reset never run.</p>
+
+    <h2>What's tested, and what isn't</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Where</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>My phone (POCO X7 Pro, Android 16)</td><td>Flashlight on and off, battery, finding apps, recalling an earlier chat in a new one, the screens and themes, in the debug build. Earlier versions also tested Shizuku, the shell, files, links, dialing and messages.</td></tr>
+          <tr><td>PC tool test (Gemma 4 E4B, 56 one-line requests)</td><td>91% right with 10 tools and 2,452 tokens of instructions. Multi-step jobs on a made-up phone: 7 of 9. It saved new tools for texting and calling a contact.</td></tr>
+          <tr><td>Unit tests</td><td>203</td></tr>
+          <tr><td>Speed on the phone</td><td>About 10 s to load the model; a one-step request takes about 5 to 15 s.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Making a new tool end to end on the real phone: tried once so far, in the <a href="./#about">demo video</a> on my home page. It made a Clock timer tool in 7 steps, and fixed two of its own mistakes on the way. One run isn't a test suite, so I still count it as early.</p>
+    <p class="note"><b>Not tested yet:</b> screen control and the floating bubble; Termux tools; lock screen and screenshot buttons; phones other than Xiaomi.</p>
+
+    <h2>What I learned</h2>
+    <ul>
+      <li><b>Fewer tools, not more.</b> A small model picks better from a short list. Cutting 35 tools to 10 blocks kept the same 91% on my tool test with about 40% fewer instructions (2,452 tokens instead of 4,034).</li>
+      <li><b>Write every error for the model.</b> A small model can't guess, but it follows a clear direction well. So each error says what went wrong and what to do instead.</li>
+      <li><b>Measure each change.</b> The PC tool test runs the same requests after every change, so I could see what helped and what didn't.</li>
+      <li><b>Thinking isn't free.</b> Letting it think before acting did better on multi-step jobs (8 of 9 against 7 of 9) but worse on simple ones (83% against 91%), and took about 3 times as long. It stays off by default.</li>
+    </ul>
+
+    <div class="actions">
+      <a class="btn btn-solid" href="https://github.com/R-Dilipkumar/offline-android-harness/releases/latest">Download the APK</a>
+      <a class="btn" href="https://github.com/R-Dilipkumar/offline-android-harness" target="_blank" rel="noopener">Code on GitHub ↗</a>
+    </div>
+    <p class="foot">Kotlin · Jetpack Compose · llama.cpp (JNI) · Gemma 4 E4B · SQLite FTS5 · MIT licence. Facts on this page come from the project's README.</p>
+  </main>
+</body>
+</html>

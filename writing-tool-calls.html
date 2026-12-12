@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>How I got a 4B model to call tools reliably (draft) | Dilipkumar Ravichandran</title>
+  <meta name="description" content="What a small on-device model kept getting wrong when calling tools in Rodeai, and what the app does about each mistake.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <p class="draft" role="note">DRAFT · not reviewed yet · hidden from search engines</p>
+  <main class="wrap">
+    <a class="back" href="./#writing">← Back to the portfolio</a>
+
+    <p class="kicker">Writing · 13 Dec 2026 · about 4 min read</p>
+    <h1>How I got a 4B model to call tools reliably</h1>
+    <p class="lead">I built <a href="rodeai.html">Rodeai</a>, an AI agent that runs offline on an Android phone and makes its own tools. Getting a model of about 4B parameters to pick the right tool and write the call correctly, step after step, took most of my time. Each small mistake broke the whole chain. These are the mistakes it kept making, and what the app does about each one now.</p>
+
+    <h2>1. Give it fewer tools</h2>
+    <p>The first problem was the list itself. A long tool list confused it. I cut 35 tools down to 10 small building blocks, and the score on my tool test stayed about the same (91%), with about 40% fewer tokens of instructions: 2,452 instead of 4,034. A small model on a phone picks better from a short list, and it reads the instructions faster too.</p>
+
+    <h2>2. Finish the call for it</h2>
+    <p>Sometimes it typed the call as plain text inside its answer, like <code>find_app{...}</code>, instead of making a real call. The app now spots the tool name and asks again with the start of the call already written, so the model only has to finish it.</p>
+
+    <h2>3. Catch talk with no action behind it</h2>
+    <p>It would say "I'll open that", "I need to check first", "I can't open the camera" or even "I've saved it", with no call behind any of it. The app catches those lines and asks once more with a tool call already opened.</p>
+
+    <h2>4. Accept the odd shapes</h2>
+    <p>It wrote calls in shapes I didn't plan for, like <code>call:screen:tap{number:3}</code>. Now that's read as the <code>screen</code> tool with <code>action=tap</code>. It also gave <code>"yes"</code> for true, <code>"3"</code> for 3, or one string where a list was expected. Those get converted, and when they can't be, the error says which argument and why.</p>
+
+    <h2>5. Write every error for the model</h2>
+    <p>This became the main idea. A small model can't guess, but it follows a clear direction well. So every error says what went wrong and what to do instead:</p>
+    <ul>
+      <li>It made up a tool name. The error is "There is no tool called X. The tools you have are: …", so the next try lands.</li>
+      <li>It mixed up common actions, like texting a <code>tel:</code> number. The error says exactly what to use: "To text a number use target=smsto:NUMBER, not tel:."</li>
+      <li>It looked up a contact that wasn't there, or matched three. No match is an error, and several matches are named with "Ask the user which one." So a saved tool stops instead of texting the words "Nothing found".</li>
+      <li>A tool threw an exception. It becomes an <code>Error: …</code> the model can read and fix, instead of closing the app.</li>
+    </ul>
+
+    <h2>6. Keep its memory short</h2>
+    <p>It filled its context with old results. Now only the newest reply keeps full tool results. Older ones shrink to one line, and old screens are dropped. Text that comes from a screen or a file is also wrapped, so the model always reads it as plain text and never as its own control tokens.</p>
+
+    <h2>7. Nudge it to save, and check what it saves</h2>
+    <p>The point of Rodeai is that it saves the steps that worked as a new tool. The model kept forgetting to. Now a working step after a look-up comes back with a nudge to save it. It also tried to save steps it never ran, so the save refuses and names the step: "Step 2 (...) hasn't worked in this chat yet."</p>
+
+    <h2>How I knew it worked</h2>
+    <p>Most of these fixes have their own unit tests. For the model itself, I run a tool test on my PC: the same Gemma 4 E4B model answers a fixed set of 56 one-line requests, and the test counts how many it gets right. I ran it after each change, so I could see what helped and what didn't.</p>
+    <p>One change I measured didn't make the cut by default. Letting the model think before acting did better on multi-step jobs (8 of 9 against 7 of 9) but worse on simple ones (83% against 91%), and took about 3 times as long. So it stays off unless you switch it on.</p>
+
+    <h2>What I'd tell someone starting</h2>
+    <p>Don't fight the small model. Make the list short, finish half-written calls for it, and treat every error message as an instruction to the model, not a log line for you. Then measure every change, because the fix that sounds right isn't always the one that scores better.</p>
+
+    <div class="actions">
+      <a class="btn btn-solid" href="rodeai.html">Read the Rodeai case study</a>
+      <a class="btn" href="https://github.com/R-Dilipkumar/offline-android-harness#the-part-that-took-the-longest-tool-calls" target="_blank" rel="noopener">The full table on GitHub ↗</a>
+    </div>
+    <p class="foot">Every number here comes from the Rodeai README.</p>
+  </main>
+</body>
+</html>

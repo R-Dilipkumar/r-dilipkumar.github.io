@@ -130,24 +130,18 @@
     .hero-now-tag { padding: 0.1rem 0.55rem; border-radius: 999px; background: rgba(255, 0, 127, 0.16); color: #ff5fa8; font-family: 'Space Mono', monospace; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
     .hero-now time { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: #9ca3af; }
 
-    .hero-demo { margin: 2.5rem auto 0; width: min(15rem, 62vw); }
-    .hero-demo-phone { position: relative; aspect-ratio: 9 / 19.5; border-radius: 26px; padding: 7px; background: #0b0b10; border: 1px solid rgba(0, 243, 255, 0.35); box-shadow: 0 0 40px rgba(0, 243, 255, 0.12), 0 24px 60px rgba(0, 0, 0, 0.6); }
-    .hero-demo-video { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); object-fit: cover; border-radius: 20px; background: transparent; }
-    .hero-demo-fan { position: absolute; inset: 7px; overflow: hidden; border-radius: 20px; }
-    .hero-demo-fan img { position: absolute; left: 50%; bottom: 8%; width: 58%; margin-left: -29%; border-radius: 10px; border: 1px solid rgba(0, 243, 255, 0.55); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6); transform-origin: 50% 100%; }
-    .hero-demo-fan img:nth-child(1) { transform: translateX(-42%) rotate(-12deg) scale(0.9); }
-    .hero-demo-fan img:nth-child(2) { transform: translateX(42%) rotate(12deg) scale(0.9); }
-    .hero-demo-fan img:nth-child(3) { z-index: 1; }
-    .hero-demo:not(.is-broken) .hero-demo-fan { visibility: hidden; }
-    .hero-demo-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; display: grid; place-items: center; color: #030305; background: #00f3ff; box-shadow: 0 0 30px rgba(0, 243, 255, 0.5); z-index: 2; }
-    .hero-demo-play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-    .hero-demo figcaption { margin-top: 0.85rem; text-align: center; font-size: 0.85rem; line-height: 1.5; color: #d1d5db; text-shadow: 0 1px 2px #030305; }
-    .hero-demo figcaption a { color: #00f3ff; white-space: nowrap; }
-    .hero-demo figcaption a:hover, .hero-demo figcaption a:focus-visible { text-decoration: underline; outline: none; }
-    @media (min-width: 1280px) {
-      #about { position: relative; }
-      .hero-demo { position: absolute; right: 2rem; top: 7rem; margin: 0; width: min(clamp(14rem, 19vw, 18.5rem), calc((100vh - 12rem) * 0.42)); }
-    }
+    .proj-demo { margin: 1.5rem 0 0; width: min(15rem, 70vw); }
+    .proj-demo-phone { position: relative; aspect-ratio: 9 / 19.5; border-radius: 26px; padding: 7px; background: #0b0b10; border: 1px solid rgba(0, 243, 255, 0.35); box-shadow: 0 0 40px rgba(0, 243, 255, 0.12), 0 24px 60px rgba(0, 0, 0, 0.6); }
+    .proj-demo-video { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); object-fit: cover; border-radius: 20px; background: transparent; }
+    .proj-demo-fan { position: absolute; inset: 7px; overflow: hidden; border-radius: 20px; }
+    .proj-demo-fan img { position: absolute; left: 50%; bottom: 8%; width: 58%; margin-left: -29%; border-radius: 10px; border: 1px solid rgba(0, 243, 255, 0.55); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6); transform-origin: 50% 100%; }
+    .proj-demo-fan img:nth-child(1) { transform: translateX(-42%) rotate(-12deg) scale(0.9); }
+    .proj-demo-fan img:nth-child(2) { transform: translateX(42%) rotate(12deg) scale(0.9); }
+    .proj-demo-fan img:nth-child(3) { z-index: 1; }
+    .proj-demo:not(.is-broken) .proj-demo-fan { visibility: hidden; }
+    .proj-demo-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; display: grid; place-items: center; color: #030305; background: #00f3ff; box-shadow: 0 0 30px rgba(0, 243, 255, 0.5); z-index: 2; }
+    .proj-demo-play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .proj-demo figcaption { margin-top: 0.85rem; font-size: 0.85rem; line-height: 1.5; color: #d1d5db; }
 
     /* Text that sits straight on the bright background gets a soft dark halo so it stays readable */
     #about p {
@@ -872,15 +866,6 @@
         </div>
         <p class="sec-note">Komarapalayam, Tamil Nadu, India</p>
       </div>
-
-      <figure class="hero-demo" data-hero-demo>
-        <div class="hero-demo-phone">
-          <div class="hero-demo-fan" aria-hidden="true"><img src="media/shots/rodeai/03.webp" width="405" height="900" alt="" decoding="async"><img src="media/shots/rodeai/02.webp" width="405" height="900" alt="" decoding="async"><img src="media/shots/rodeai/01.webp" width="405" height="900" alt="" decoding="async"></div>
-          <video class="hero-demo-video" muted loop playsinline preload="none" poster="media/rodeai-demo-poster.webp" data-src="media/rodeai-demo.mp4" aria-label="Screen recording on my phone: Rodeai is asked for a timer tool, finds the Clock app, reads what it accepts, sets the timer and saves a new tool"></video>
-          <button type="button" class="hero-demo-play" data-demo-play hidden aria-label="Play the Rodeai demo"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
-        </div>
-        <figcaption>Rodeai on my phone, making itself a new tool (sped up). <a href="rodeai.html">How it works <span aria-hidden="true">→</span></a></figcaption>
-      </figure>
     </section>
 
     <!-- PROJECTS SECTION -->
@@ -954,6 +939,14 @@
                 </div>
                 <div class="proj-text">
                   <p class="proj-lead">Ask in plain words, typed or spoken, and a language model on the phone does it through tools you can see: turn on the flashlight, open an app, find a contact, write a message. No cloud, no account, no root.</p>
+                  <figure class="proj-demo" data-demo>
+                    <div class="proj-demo-phone">
+                      <div class="proj-demo-fan" aria-hidden="true"><img src="media/shots/rodeai/03.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/rodeai/02.webp" width="405" height="900" alt="" loading="lazy" decoding="async"><img src="media/shots/rodeai/01.webp" width="405" height="900" alt="" loading="lazy" decoding="async"></div>
+                      <video class="proj-demo-video" muted loop playsinline preload="none" poster="media/rodeai-demo-poster.webp" data-src="media/rodeai-demo.mp4" aria-label="Screen recording on my phone: Rodeai is asked for a timer tool, finds the Clock app, reads what it accepts, sets the timer and saves a new tool"></video>
+                      <button type="button" class="proj-demo-play" data-demo-play aria-label="Play the Rodeai demo"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+                    </div>
+                    <figcaption>Rodeai on my phone, making itself a new tool. Tap to play.</figcaption>
+                  </figure>
                   <h4 class="proj-sub">How it works</h4>
                   <ul class="proj-points">
                     <li><b>A model on the phone.</b> Gemma 4 E4B, a 4-bit GGUF file, runs through llama.cpp, called from Kotlin over JNI. A one-step request takes about 5 to 15 seconds.</li>
@@ -3149,30 +3142,25 @@
       measure();
     }
 
-    function setupHeroDemo(box) {
+    function setupDemo(box) {
       const video = box.querySelector('video');
       const play = box.querySelector('[data-demo-play]');
-      const link = navigator.connection;
-      const slow = Boolean(link && (link.saveData || /(^|-)(2g|3g)$/.test(link.effectiveType || '')));
-      const load = () => { if (!video.getAttribute('src')) video.src = video.dataset.src; };
-      const start = () => {
-        load();
-        video.play().then(() => box.classList.add('is-playing')).catch(() => { play.hidden = false; });
-      };
-      video.addEventListener('error', () => { box.classList.remove('is-playing'); box.classList.add('is-broken'); video.hidden = true; play.hidden = true; });
-      video.addEventListener('playing', () => box.classList.add('is-playing'));
-      if (reduceMotion || slow) {
-        play.hidden = false;
-        play.addEventListener('click', () => { play.hidden = true; video.controls = true; start(); });
-        return;
-      }
+      const slowerSpeed = 0.75;
+      video.defaultPlaybackRate = slowerSpeed;
+      video.addEventListener('error', () => { box.classList.add('is-broken'); video.hidden = true; play.hidden = true; });
+      play.addEventListener('click', () => {
+        play.hidden = true;
+        video.controls = true;
+        if (!video.getAttribute('src')) video.src = video.dataset.src;
+        video.playbackRate = slowerSpeed;
+        video.play().catch(() => { play.hidden = false; });
+      });
       new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) start();
-        else if (!video.paused) video.pause();
-      }, { threshold: 0.25 }).observe(box);
+        if (!entry.isIntersecting && !video.paused) video.pause();
+      }).observe(box);
     }
-    const heroDemo = document.querySelector('[data-hero-demo]');
-    if (heroDemo) setupHeroDemo(heroDemo);
+    const demo = document.querySelector('[data-demo]');
+    if (demo) setupDemo(demo);
 
     const projectsSection = document.getElementById('projects');
     const moreProjects = document.querySelector('[data-more-projects]');

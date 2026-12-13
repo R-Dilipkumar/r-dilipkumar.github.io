@@ -53,11 +53,12 @@ All seven are open source (MIT). Rodeai needs Android 12+, the others Android 10
 
 ---
 
-## Windows App
+## Windows Apps
 
 | App | What it does | Links |
 |---|---|---|
 | **Mouse Config** | Set up any mouse on Windows, then close the app. It finds the mouse, names its maker from the USB ID, tests every button and measures the report rate, and changes Windows' pointer and scroll settings. For mice with a plugin (first: Sunplus `1BCF:08A0`, sold as Redgear) it saves buttons (any click, media key or shortcut), DPI and lighting inside the mouse, with a backup and a read-back check. Built with C#, .NET 10 and WPF, using Windows Raw Input and USB HID feature reports. | [GitHub](https://github.com/R-Dilipkumar/universal-mouse-config) · [Research page](https://r-dilipkumar.github.io/universal-mouse-config/research.html) · [Download .exe](https://github.com/R-Dilipkumar/universal-mouse-config/releases/latest) |
+| **DriveMate** | A learning project from my automation years. Sets up simulated factory devices (a servo drive and an I/O module) over real Modbus TCP: every write is checked and read back, with a live graph, saved setups and a fault log. Device types are plugins. An offline helper answers from the PDF manual with its page, using Phi-4-mini on the PC, and refuses what the manual doesn't cover. No real hardware. Built with C#, .NET 10 and WPF. | [GitHub](https://github.com/R-Dilipkumar/drivemate-modbus) · [Demo video](https://r-dilipkumar.github.io/drivemate-modbus/) · [Download .zip](https://github.com/R-Dilipkumar/drivemate-modbus/releases/latest) |
 
 ## Experience
 

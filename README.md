@@ -115,3 +115,7 @@ python -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## License
+
+The site code (HTML, CSS, JavaScript) is MIT licensed. The text, resume, photos, screenshots and videos are not: all rights reserved. See [LICENSE](LICENSE).

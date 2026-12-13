@@ -1058,7 +1058,7 @@
             <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/insta-search/04.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"><img src="media/shots/insta-search/02.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></div>
             <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="insta-search-more">Insta Search</button></h3>
             <ul class="proj-tags"><li>MCP server</li><li>Claude skill</li><li>Python</li></ul>
-            <p class="proj-line">Plenty of good ideas live in Instagram reels, so I built a way for Claude to read them: the caption, what's said and only the frames that matter, then checked notes I can build from. The turning letters of my name at the top of this page came from one of those notes.</p>
+            <p class="proj-line">Plenty of good ideas live in Instagram reels, so I built a way for Claude to find them and read them: the caption, what's said and only the frames that matter, then checked notes I can build from. The turning letters of my name at the top of this page came from one of those notes.</p>
             <span class="proj-open" aria-hidden="true"><span class="when-closed">See 5 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
           </div>
           <div class="more-panel proj-panel" id="insta-search-more" role="region" aria-label="Insta Search details" hidden>
@@ -1099,16 +1099,17 @@
                   <p class="proj-lead">It runs on my PC as a local MCP server, the standard way Claude apps call local tools, with a Claude skill that holds the routine. Reels are read logged out, and the speech is turned into text on the PC, not sent anywhere.</p>
                   <h4 class="proj-sub">How it works</h4>
                   <ul class="proj-points">
-                    <li><b>Read.</b> It fetches a public reel with yt-dlp and makes a timed transcript with faster-whisper, so Claude gets the caption and every word with its second.</li>
+                    <li><b>Find.</b> Given a topic, it searches Google through a free search API and returns only ranked reel links, each with a reason, leaving out reels already read.</li>
+                  <li><b>Read.</b> It fetches a public reel with yt-dlp and makes a timed transcript with faster-whisper, so Claude gets the caption and every word with its second.</li>
                     <li><b>Look only where needed.</b> An overview shows every scene change; Claude then asks for a strip of up to 16 labelled frames from the seconds the speech points at, instead of every frame.</li>
                     <li><b>Check and write.</b> Claims are checked on the web and marked confirmed, corrected or not found, then written to <code>instagram-research.md</code> with a build prompt for each idea.</li>
                   </ul>
-                  <p class="proj-built"><span>Built with</span>Python · MCP · yt-dlp · faster-whisper · ffmpeg · Claude Code</p>
-                  <ul class="proj-facts"><li>v0.2.0</li><li>Runs on your PC</li><li>Open source · MIT</li></ul>
+                  <p class="proj-built"><span>Built with</span>Python · MCP · yt-dlp · faster-whisper · ffmpeg · Serper</p>
+                  <ul class="proj-facts"><li>v0.3.0</li><li>Runs on your PC</li><li>Open source · MIT</li></ul>
                   <div class="proj-actions">
                     <a class="btn-ghost" href="https://github.com/R-Dilipkumar/insta-search" target="_blank" rel="noopener">GitHub ↗</a>
                     <a class="btn-ghost" href="https://r-dilipkumar.github.io/insta-search/research.html" target="_blank" rel="noopener">Research page ↗</a>
-                    <a class="btn-solid" href="https://github.com/R-Dilipkumar/insta-search/releases/latest" target="_blank" rel="noopener">Get v0.2.0 <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
+                    <a class="btn-solid" href="https://github.com/R-Dilipkumar/insta-search/releases/latest" target="_blank" rel="noopener">Get v0.3.0 <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
                     <button type="button" class="proj-close">Close</button>
                   </div>
                   <p class="proj-release">Latest release on GitHub</p>

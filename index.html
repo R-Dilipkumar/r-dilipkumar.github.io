@@ -841,7 +841,7 @@
 
         <a href="#projects" class="hero-shipped">
           <span class="hero-shipped-tag"><i></i>Released</span>
-          <span>Fourteen projects you can download or open today: seven Android apps, four tools for AI coding agents, a Windows mouse tool, a Chrome extension for job forms and a tournament web app.</span>
+          <span>Fifteen projects you can download or open today: seven Android apps, four tools for AI coding agents, two Windows tools, a Chrome extension for job forms and a tournament web app.</span>
           <span class="hero-shipped-go">See them <span aria-hidden="true">↓</span></span>
         </a>
 
@@ -1911,6 +1911,83 @@
                     <a class="btn-ghost" href="https://r-dilipkumar.github.io/universal-mouse-config/research.html" target="_blank" rel="noopener">Research ↗</a>
                     <a class="btn-ghost" href="https://github.com/R-Dilipkumar/universal-mouse-config" target="_blank" rel="noopener">GitHub ↗</a>
                     <a class="btn-solid" data-release-download href="https://github.com/R-Dilipkumar/universal-mouse-config/releases/latest">Download .exe <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
+                    <button type="button" class="proj-close">Close</button>
+                  </div>
+                  <p class="proj-release" data-release-info>Latest release on GitHub</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="proj spot reveal proj-extra" id="drivemate" data-proj data-kind="windows ai" data-release-repo="R-Dilipkumar/drivemate-modbus" style="--acc:#ffaa00">
+          <div class="proj-head">
+            <div class="proj-meta"><span class="proj-num">15</span><span class="proj-status"><i></i><span data-release-tag>Released</span></span></div>
+            <div class="proj-fan wide" aria-hidden="true"><img src="media/shots/drivemate/07.webp" width="1240" height="700" alt="" loading="lazy" decoding="async"><img src="media/shots/drivemate/01.webp" width="1240" height="700" alt="" loading="lazy" decoding="async"></div>
+            <h3 class="proj-name"><button type="button" class="proj-toggle" aria-expanded="false" aria-controls="drivemate-more">DriveMate</button></h3>
+            <ul class="proj-tags"><li>Windows</li><li>C#</li><li>Modbus TCP</li></ul>
+            <p class="proj-line">A learning project from my automation years: set up simulated factory devices over real Modbus TCP, and ask an offline helper that answers from the device's manual or says it doesn't know.</p>
+            <span class="proj-open" aria-hidden="true"><span class="when-closed">See 8 screenshots</span><span class="when-open">Close</span><span class="proj-open-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span>
+          </div>
+          <div class="more-panel proj-panel" id="drivemate-more" role="region" aria-label="DriveMate details" hidden>
+            <div class="more-clip">
+              <div class="proj-body">
+                <div class="gal" data-gallery style="--acc:#ffaa00" role="region" aria-roledescription="carousel" aria-label="The Windows app, talking to its simulated devices">
+                  <div class="gal-track" tabindex="0">
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Settings tab with written and confirmed values"><img src="media/shots/drivemate/01.webp" width="1240" height="700" alt="Settings tab with written and confirmed values" loading="lazy" decoding="async"></button>
+                      <figcaption><b>1</b><strong class="text-white font-semibold">Change settings.</strong> Each value shows its allowed range, and every write is read back from the device to confirm it.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Target speed refused as out of range"><img src="media/shots/drivemate/02.webp" width="1240" height="700" alt="Target speed refused as out of range" loading="lazy" decoding="async"></button>
+                      <figcaption><b>2</b><strong class="text-white font-semibold">Bad values refused.</strong> A speed of 5000 is outside −3000 to 3000 rpm, so it never reaches the device.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Live graph of motor current"><img src="media/shots/drivemate/03.webp" width="1240" height="700" alt="Live graph of motor current" loading="lazy" decoding="async"></button>
+                      <figcaption><b>3</b><strong class="text-white font-semibold">Live graph.</strong> Motor current spikes each time the motor speeds up, then settles.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Fault F004 overcurrent"><img src="media/shots/drivemate/04.webp" width="1240" height="700" alt="Fault F004 overcurrent" loading="lazy" decoding="async"></button>
+                      <figcaption><b>4</b><strong class="text-white font-semibold">A fault, like a real drive.</strong> Too short an acceleration time draws too much current and trips F004, and the plugin says what to fix.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: I/O module plugin screen"><img src="media/shots/drivemate/05.webp" width="1240" height="700" alt="I/O module plugin screen" loading="lazy" decoding="async"></button>
+                      <figcaption><b>5</b><strong class="text-white font-semibold">Second plugin.</strong> The SR-8 I/O module brings its own screen, loaded at runtime with no change to the app.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: AI helper answer citing page 7"><img src="media/shots/drivemate/07.webp" width="1240" height="700" alt="AI helper answer citing page 7" loading="lazy" decoding="async"></button>
+                      <figcaption><b>6</b><strong class="text-white font-semibold">Ask the manual.</strong> The offline helper answers how to fix F004 from the PDF manual, with page 7 shown underneath.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Question about F099 refused by code"><img src="media/shots/drivemate/08.webp" width="1240" height="700" alt="Question about F099 refused by code" loading="lazy" decoding="async"></button>
+                      <figcaption><b>7</b><strong class="text-white font-semibold">Refused by code.</strong> F099 isn't in the manual, so plain code refuses before the AI runs.</figcaption>
+                    </figure>
+                    <figure class="gal-slide wide">
+                      <button type="button" class="gal-zoom" aria-label="Enlarge: Question about motor cable refused by the model"><img src="media/shots/drivemate/09.webp" width="1240" height="700" alt="Question about motor cable refused by the model" loading="lazy" decoding="async"></button>
+                      <figcaption><b>8</b><strong class="text-white font-semibold">Refused by the AI.</strong> When the search can't rule a question out, the model itself says the manual doesn't cover it.</figcaption>
+                    </figure>
+                  </div>
+                  <div class="gal-ctrl">
+                    <button type="button" class="gal-btn gal-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <div class="gal-dots"></div>
+                    <button type="button" class="gal-btn gal-play" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="gal-icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="gal-icon-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
+                    <button type="button" class="gal-btn gal-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                  </div>
+                  <p class="gal-hint">The Windows app, talking to its simulated devices · tap a picture to enlarge</p>
+                </div>
+                <div class="proj-text">
+                  <p class="proj-lead">There is no real hardware here. I built a simulated servo drive and a remote I/O module, and the app talks to them over real Modbus TCP: it checks and reads back every setting it writes, draws a live graph, saves and loads setups, and keeps a fault log.</p>
+                  <h4 class="proj-sub">How it works</h4>
+                  <ul class="proj-points">
+                    <li><b>Plugins.</b> Each device type is a plugin loaded at runtime with its own screen, so adding the I/O module needed no change to the main app.</li>
+                    <li><b>A helper that can refuse.</b> A full-text search finds the matching parts of the PDF manual, plain code refuses questions the manual doesn't cover, and only then does Phi-4-mini, running on the PC, write the answer with its page. Nothing goes to the internet.</li>
+                    <li><b>Measured.</b> On a question set run once with nothing tuned afterwards, it got 23 of 27 right and refused all 16 questions the manual didn't cover. I wrote the manuals and the questions myself.</li>
+                  </ul>
+                  <p class="proj-built"><span>Built with</span>C# · .NET 10 · WPF · Modbus TCP · SQLite · LLamaSharp · Phi-4-mini</p>
+                  <ul class="proj-facts"><li>Simulator only</li><li>Tests on every push</li><li>Windows 10/11</li><li>MIT</li></ul>
+                  <div class="proj-actions">
+                    <a class="btn-ghost" href="https://r-dilipkumar.github.io/drivemate-modbus/" target="_blank" rel="noopener">Demo video ↗</a>
+                    <a class="btn-ghost" href="https://github.com/R-Dilipkumar/drivemate-modbus" target="_blank" rel="noopener">GitHub ↗</a>
+                    <a class="btn-solid" data-release-download href="https://github.com/R-Dilipkumar/drivemate-modbus/releases/latest">Download .zip <svg class="dl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dl-arrow" d="M12 4v10m-4.5-4.5L12 14l4.5-4.5"/><path d="M5 19h14"/></svg></a>
                     <button type="button" class="proj-close">Close</button>
                   </div>
                   <p class="proj-release" data-release-info>Latest release on GitHub</p>

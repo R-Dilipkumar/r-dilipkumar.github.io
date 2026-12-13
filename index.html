@@ -2468,7 +2468,7 @@
     const fmtTime = (s) => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
     clipsEl.innerHTML = clips.map((c, i) =>
-      `<button type="button" class="vm-clip" data-clip="${i}"><img src="${c.poster}" alt=""><span>${c.title}</span><span class="vm-dur">${c.dur}</span></button>`
+      `<button type="button" class="vm-clip" data-clip="${i}"><img src="${c.poster}" alt="" loading="lazy"><span>${c.title}</span><span class="vm-dur">${c.dur}</span></button>`
     ).join('');
 
     function loadClip(i, autoplay) {

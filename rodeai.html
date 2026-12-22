@@ -36,7 +36,7 @@
 
     <h2>The problem</h2>
     <p>I was always fascinated by Google Assistant: you say what you want and the phone does it. I wanted that, but offline. The problem was that offline models were too weak to do it on their own. So I built a harness around the model: the app gives a small model a short list of tools, runs each call safely, and fixes the small mistakes it keeps making.</p>
-    <p>The model is Gemma 4 E4B, a GGUF file of about 4.6 GB run through llama.cpp from Kotlin. It needs an Android 12+ phone with about 8 GB of memory or more.</p>
+    <p>The model is NVIDIA Nemotron 3.5 Bolt E4B, built on Gemma 4 E4B: a GGUF file of about 6.2 GB run through llama.cpp from Kotlin. It needs an Android 12+ phone with about 8 GB of memory or more.</p>
 
     <h2>How it works</h2>
 
@@ -76,8 +76,8 @@
         <tbody>
           <tr><td>My phone (POCO X7 Pro, Android 16)</td><td>Flashlight on and off, battery, finding apps, recalling an earlier chat in a new one, the screens and themes, in the debug build. Earlier versions also tested Shizuku, the shell, files, links, dialing and messages.</td></tr>
           <tr><td>PC tool test (Gemma 4 E4B, 56 one-line requests)</td><td>91% right with 10 tools and 2,452 tokens of instructions. Multi-step jobs on a made-up phone: 7 of 9. It saved new tools for texting and calling a contact.</td></tr>
-          <tr><td>Unit tests</td><td>212</td></tr>
-          <tr><td>Speed on the phone</td><td>About 10 s to load the model; a one-step request takes about 5 to 15 s.</td></tr>
+          <tr><td>Unit tests</td><td>335</td></tr>
+          <tr><td>Speed on the phone (Gemma 4 E4B)</td><td>About 10 s to load the model; a one-step request takes about 5 to 15 s.</td></tr>
         </tbody>
       </table>
     </div>
@@ -96,7 +96,7 @@
       <a class="btn btn-solid" href="https://github.com/R-Dilipkumar/rodeai/releases/latest">Download the APK</a>
       <a class="btn" href="https://github.com/R-Dilipkumar/rodeai" target="_blank" rel="noopener">Code on GitHub ↗</a>
     </div>
-    <p class="foot">Kotlin · Jetpack Compose · llama.cpp (JNI) · Gemma 4 E4B · SQLite FTS5 · MIT licence. Facts on this page come from the project's README.</p>
+    <p class="foot">Kotlin · Jetpack Compose · llama.cpp (JNI) · Nemotron 3.5 Bolt E4B · SQLite FTS5 · MIT licence. Facts on this page come from the project's README.</p>
   </main>
 </body>
 </html>

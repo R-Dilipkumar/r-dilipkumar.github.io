@@ -837,7 +837,7 @@
         <p class="hero-intro"><span class="text-white font-semibold">I build local, privacy-first AI agents and software: most of it runs offline, and your data stays on your device, under your control.</span><br>Before that, ten months as a NetSuite developer at Zenardy.</p>
 
         <!-- Edit by hand: the date and the one line after it. -->
-        <p class="hero-now" id="now"><span class="hero-now-tag">Now</span><time datetime="2026-12-13">13 Dec 2026</time><span class="hero-now-text">Released Rodeai v0.2.2: it now asks before acting on text it read from your screen or files.</span></p>
+        <p class="hero-now" id="now"><span class="hero-now-tag">Now</span><time datetime="2026-12-23">23 Dec 2026</time><span class="hero-now-text">Released Rodeai v0.4.1: a locked phone no longer tells anyone what it knows about you.</span></p>
 
         <a href="#projects" class="hero-shipped">
           <span class="hero-shipped-tag"><i></i>Released</span>
@@ -949,12 +949,12 @@
                   </figure>
                   <h4 class="proj-sub">How it works</h4>
                   <ul class="proj-points">
-                    <li><b>A model on the phone.</b> Gemma 4 E4B, a 4-bit GGUF file, runs through llama.cpp, called from Kotlin over JNI. A one-step request takes about 5 to 15 seconds.</li>
+                    <li><b>A model on the phone.</b> NVIDIA Nemotron 3.5 Bolt E4B, built on Gemma 4 E4B, runs as a 4-bit GGUF file through llama.cpp, called from Kotlin over JNI. A one-step request took about 5 to 15 seconds with Gemma 4 E4B.</li>
                     <li><b>Tools it builds itself.</b> It starts with ten built-in tools. Ask for something new, like "text dad that I'm on my way", and it works out the steps from those, then saves them as a tool for next time.</li>
                     <li><b>You stay in charge.</b> It asks before sending, calling, deleting or tapping in other apps. Every step shows under the reply, and the Log keeps everything.</li>
                     <li><b>Memory as plain files.</b> A memory note and saved chats are Markdown files on the phone, searched with SQLite full-text search, so it can recall earlier chats.</li>
                   </ul>
-                  <p class="proj-built"><span>Built with</span>Gemma 4 · llama.cpp (JNI) · Kotlin · Jetpack Compose · Accessibility service · Shizuku · SQLite FTS5</p>
+                  <p class="proj-built"><span>Built with</span>Nemotron 3.5 Bolt E4B · Gemma 4 · llama.cpp (JNI) · Kotlin · Jetpack Compose · Accessibility service · Shizuku · SQLite FTS5</p>
                   <ul class="proj-facts"><li>Runs fully offline · zero data egress</li><li>Android 12+</li><li>Open source · MIT</li></ul>
                   <div class="proj-actions">
                     <a class="btn-ghost" href="rodeai.html">Case study</a>
